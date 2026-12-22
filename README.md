@@ -28,7 +28,7 @@ Build a heavy, ultra-premium, enterprise-grade corporate conglomerate website an
 
    - **Newsroom & Editorial Articles:** Google/Meta-style editorial grid with category filters, reading time, cover images, and full article reader view.
 
-   - **Corporate Contact & Executive Desk:** Official contact section displaying CEO direct desk email `debrajdutta200dr@gmail.com` and phone `+91 8536943389`, plus an interactive corporate inquiry form saved to Supabase.
+   - **Corporate Contact & Executive Desk:** Official contact section displaying `theghostcompany.pvt.ltd@gmail.com`, executive line `+91 8536943389`, and headquarters `Singapore · London · Dubai`, plus an interactive corporate inquiry form saved to Supabase.
 
 
 

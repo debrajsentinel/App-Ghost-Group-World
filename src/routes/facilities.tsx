@@ -418,7 +418,7 @@ function ControlCentre() {
             </div>
             <div className="flex gap-4">
               <button
-                onClick={() => setAcknowledgedSignal(activeSignal[1])}
+                onClick={() => activeSignal[1] && setAcknowledgedSignal(activeSignal[1])}
                 className="text-[10px] uppercase tracking-[.18em] text-[#d6b477] hover:text-white"
               >
                 Acknowledge

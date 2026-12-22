@@ -19,11 +19,11 @@ export function metricsOf(v: unknown): Metric[] {
 
 async function run<D>(
   p: PromiseLike<{ data: D | null; error: { message: string } | null }>,
-): Promise<D> {
+): Promise<NonNullable<D>> {
   const { data, error } = await p;
   if (error) throw new Error(error.message);
   if (data === null) throw new Error("No data");
-  return data;
+  return data as NonNullable<D>;
 }
 
 export const settingsQuery = queryOptions({
@@ -63,10 +63,16 @@ export const articlesQuery = queryOptions({
 export const articleQuery = (slug: string) =>
   queryOptions({
     queryKey: ["articles", "slug", slug],
-    queryFn: () =>
-      run(
-        supabase.from("articles").select("*").eq("slug", slug).eq("published", true).maybeSingle(),
-      ).catch(() => null),
+    queryFn: async (): Promise<Article | null> => {
+      const { data, error } = await supabase
+        .from("articles")
+        .select("*")
+        .eq("slug", slug)
+        .eq("published", true)
+        .maybeSingle();
+      if (error) throw new Error(error.message);
+      return data;
+    },
   });
 export const jobsQuery = queryOptions({
   queryKey: ["jobs", "open"],

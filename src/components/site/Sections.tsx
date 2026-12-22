@@ -7,7 +7,6 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { supabase } from "@/integrations/supabase/client";
 import {
   metricsOf,
   type Article,
@@ -17,6 +16,7 @@ import {
   type Settings,
 } from "@/lib/queries";
 import { Reveal, SectionHead } from "./Reveal";
+import { postJson } from "@/lib/api";
 
 export function MetricRow({ metrics, light }: { metrics: unknown; light?: boolean }) {
   return (
@@ -310,17 +310,21 @@ export function ContactSection({ settings }: { settings: Settings }) {
     const form = e.currentTarget;
     const f = new FormData(form);
     setBusy(true);
-    const { error } = await supabase.from("inquiries").insert({
-      name: String(f.get("name") ?? ""),
-      email: String(f.get("email") ?? ""),
-      company: String(f.get("company") ?? ""),
-      subject: String(f.get("subject") ?? ""),
-      message: String(f.get("message") ?? ""),
-    });
-    setBusy(false);
-    if (error) return toast.error("We couldn't send your inquiry. Please try again.");
-    form.reset();
-    toast.success("Inquiry received. The Executive Desk will be in touch.");
+    try {
+      await postJson("/api/inquiries", {
+        name: String(f.get("name") ?? ""),
+        email: String(f.get("email") ?? ""),
+        company: String(f.get("company") ?? ""),
+        subject: String(f.get("subject") ?? ""),
+        message: String(f.get("message") ?? ""),
+      });
+      form.reset();
+      toast.success("Inquiry received. The Executive Desk will be in touch.");
+    } catch {
+      toast.error("We couldn't send your inquiry. Please try again.");
+    } finally {
+      setBusy(false);
+    }
   }
   return (
     <section id="contact" className="arch-grid scroll-mt-20 bg-timber py-28">

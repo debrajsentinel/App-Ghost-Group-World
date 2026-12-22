@@ -337,30 +337,34 @@ export function ContactSection({ settings }: { settings: Settings }) {
             intro="For partnerships, investment, media and enterprise inquiries, reach the Office of the Chief Executive directly."
           />
           <div className="space-y-6">
-            <a
-              href={`mailto:${settings.contact_email}`}
-              className="flex items-center gap-4 rounded-lg border border-parchment/10 p-5 transition hover:border-brass"
-            >
-              <Mail className="h-6 w-6 text-brass" />
-              <span>
-                <span className="block text-xs text-parchment/50">CEO Direct Desk</span>
-                <span className="font-display text-lg font-semibold text-parchment break-all">
-                  {settings.contact_email}
+            {settings.contact_email && (
+              <a
+                href={`mailto:${settings.contact_email}`}
+                className="flex items-center gap-4 rounded-lg border border-parchment/10 p-5 transition hover:border-brass"
+              >
+                <Mail className="h-6 w-6 text-brass" />
+                <span>
+                  <span className="block text-xs text-parchment/50">CEO Direct Desk</span>
+                  <span className="font-display text-lg font-semibold text-parchment break-all">
+                    {settings.contact_email}
+                  </span>
                 </span>
-              </span>
-            </a>
-            <a
-              href={`tel:${settings.contact_phone.replace(/\s/g, "")}`}
-              className="flex items-center gap-4 rounded-lg border border-parchment/10 p-5 transition hover:border-brass"
-            >
-              <Phone className="h-6 w-6 text-brass" />
-              <span>
-                <span className="block text-xs text-parchment/50">Executive Line</span>
-                <span className="font-display text-lg font-semibold text-parchment">
-                  {settings.contact_phone}
+              </a>
+            )}
+            {settings.contact_phone && (
+              <a
+                href={`tel:${settings.contact_phone.replace(/\s/g, "")}`}
+                className="flex items-center gap-4 rounded-lg border border-parchment/10 p-5 transition hover:border-brass"
+              >
+                <Phone className="h-6 w-6 text-brass" />
+                <span>
+                  <span className="block text-xs text-parchment/50">Executive Line</span>
+                  <span className="font-display text-lg font-semibold text-parchment">
+                    {settings.contact_phone}
+                  </span>
                 </span>
-              </span>
-            </a>
+              </a>
+            )}
             {settings.address && <p className="text-sm text-parchment/50">{settings.address}</p>}
           </div>
         </div>

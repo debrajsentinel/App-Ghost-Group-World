@@ -35,3 +35,9 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Build output and local tooling
+/dist
+/node_modules
+.wrangler
+.dev.vars*

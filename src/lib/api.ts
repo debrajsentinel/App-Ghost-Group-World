@@ -1,4 +1,7 @@
-const API_BASE_URL = (import.meta.env["VITE_API_BASE_URL"] as string | undefined)?.replace(/\/+$/, "");
+const API_BASE_URL = (import.meta.env["VITE_API_BASE_URL"] as string | undefined)?.replace(
+  /\/+$/,
+  "",
+);
 
 export async function postJson<T = { ok: true }>(
   path: string,

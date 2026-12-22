@@ -49,7 +49,13 @@ function Articles() {
               <button
                 key={c}
                 onClick={() =>
-                  navigate({ to: ".", search: (p: { q?: string; cat?: string }) => ({ ...p, cat: c === "All" ? undefined : c }) })
+                  navigate({
+                    to: ".",
+                    search: (p: { q?: string; cat?: string }) => ({
+                      ...p,
+                      cat: c === "All" ? undefined : c,
+                    }),
+                  })
                 }
                 className={`rounded-full border px-4 py-2 text-sm ${cat === c ? "border-timber bg-timber text-parchment" : "text-muted-foreground"}`}
               >

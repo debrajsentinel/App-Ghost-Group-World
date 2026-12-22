@@ -28,7 +28,11 @@ async function run<D>(
 
 export const settingsQuery = queryOptions({
   queryKey: ["settings"],
-  queryFn: () => run(supabase.from("settings").select("*").eq("id", 1).single()),
+  queryFn: async (): Promise<Settings> => {
+    const { data, error } = await supabase.from("settings").select("*").eq("id", 1).single();
+    if (error) throw new Error(error.message);
+    return data as Settings;
+  },
 });
 export const leadersQuery = queryOptions({
   queryKey: ["leaders"],

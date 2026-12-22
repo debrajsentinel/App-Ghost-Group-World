@@ -165,10 +165,10 @@ grant execute on function public.appoint_ceo(uuid) to authenticated;
 
 -- seed
 insert into public.settings (contact_email, contact_phone, hero_headline, hero_subheadline, stats, address) values
-('debrajdutta200dr@gmail.com', '+91 8536943389', 'Architecting the Future Across Global Industries',
+('theghostcompany.pvt.ltd@gmail.com', '+91 8536943389', 'Architecting the Future Across Global Industries',
  'The Ghost Group Of Companies builds and operates category-defining enterprises across commerce, finance, intelligence, infrastructure and energy — engineered for the next century.',
  '[{"label":"Operating Divisions","value":"7"},{"label":"Markets Served","value":"42"},{"label":"Enterprise Clients","value":"1,200+"},{"label":"Annual Transaction Volume","value":"$18.4B"}]',
- 'Executive Office · Kolkata, India');
+ 'The Ghost Group Headquarters · Singapore · London · Dubai');
 
 insert into public.leaders (name, title, nationality, email, phone, bio, photo_url, is_ceo, sort_order) values
 ('Debraj Dutta','Chief Executive Officer (CEO) & Chairman','Indian','debrajdutta200dr@gmail.com','+91 8536943389','Visionary founder and Chief Executive Officer leading The Ghost Group Of Companies across global e-commerce, finance, AI, and multi-sector ventures.','https://images.unsplash.com/photo-1560250097-0b93528c311a?w=900&q=80',true,0),

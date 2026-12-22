@@ -4,11 +4,11 @@ import { useMemo, useState } from "react";
 import { BriefcaseBusiness, MapPin, Search, X } from "lucide-react";
 import { toast } from "sonner";
 import { jobsQuery, type Job } from "@/lib/queries";
-import { supabase } from "@/integrations/supabase/client";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { PageHero } from "@/components/site/Sections";
+import { postJson } from "@/lib/api";
 import { Reveal, SectionHead } from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/careers")({
@@ -172,22 +172,23 @@ function ApplicationDialog({ job, onClose }: { job: Job | null; onClose: () => v
     if (!job) return;
     setBusy(true);
     const f = new FormData(e.currentTarget);
-    const { error } = await supabase.from("applications").insert({
-      job_id: job.id,
-      name: String(f.get("name") ?? ""),
-      email: String(f.get("email") ?? ""),
-      phone: String(f.get("phone") ?? ""),
-      role: job.title,
-      portfolio_url: String(f.get("portfolio_url") ?? ""),
-      cover_note: String(f.get("cover_note") ?? ""),
-    });
-    setBusy(false);
-    if (error) {
+    try {
+      await postJson("/api/applications", {
+        job_id: job.id,
+        name: String(f.get("name") ?? ""),
+        email: String(f.get("email") ?? ""),
+        phone: String(f.get("phone") ?? ""),
+        role: job.title,
+        portfolio_url: String(f.get("portfolio_url") ?? ""),
+        cover_note: String(f.get("cover_note") ?? ""),
+      });
+      toast.success("Application received. Our People team will be in touch.");
+      onClose();
+    } catch {
       toast.error("We couldn't submit your application. Please try again.");
-      return;
+    } finally {
+      setBusy(false);
     }
-    toast.success("Application received. Our People team will be in touch.");
-    onClose();
   }
   return (
     <Dialog open={!!job} onOpenChange={(open) => !open && onClose()}>

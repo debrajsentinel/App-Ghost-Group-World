@@ -43,7 +43,10 @@ function corsHeaders(origin) {
 
 function rateLimited(req) {
   const forwarded = req.headers["x-forwarded-for"];
-  const ip = (Array.isArray(forwarded) ? forwarded[0] : forwarded?.split(",")[0]) || req.socket.remoteAddress || "unknown";
+  const ip =
+    (Array.isArray(forwarded) ? forwarded[0] : forwarded?.split(",")[0]) ||
+    req.socket.remoteAddress ||
+    "unknown";
   const now = Date.now();
   const current = windows.get(ip);
   if (!current || now - current.startedAt >= WINDOW_MS) {

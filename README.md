@@ -1,33 +1,46 @@
-# Ghost Group World
+# The Ghost Group Of Companies
 
-Corporate website and administration CMS for The Ghost Group Of Companies.
+Corporate website for The Ghost Group, with a React frontend, a separate Node.js API, and Supabase for identity and data.
 
-## Technology
+## Architecture
 
-- React 19 and TanStack Start
-- TypeScript and Vite
-- Supabase PostgreSQL and Supabase Auth
-- Row Level Security (RLS) for database authorization
+- **Frontend:** React + TanStack Router + Vite, deployed as Cloudflare Workers Static Assets.
+- **Backend:** Node.js HTTP API, deployed as a Render Web Service.
+- **Identity and database:** Supabase Auth + PostgreSQL with Row Level Security.
+- **Public forms:** submissions pass through the Render API and are inserted using the Supabase publishable key under the database's public insert policies.
 
-## Supabase configuration
+The frontend and backend are separate deployables. The Render service exposes `/health`, `/api/health`, `/api/inquiries`, and `/api/applications`.
 
-Create a local `.env` from `.env.example` and provide the project URL and publishable key.
+## Environment variables
 
-The browser may use only the Supabase publishable key. Never place a Supabase secret key, legacy service-role key, database password, or other privileged credential in a `VITE_*` variable or client-side code.
+Frontend build variables:
 
-The initial database schema is managed by Supabase migrations. All exposed public tables have RLS enabled. Admin access is assigned through a trusted administrative process; public sign-up must never be allowed to grant itself the admin role.
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_PUBLISHABLE_KEY`
+- `VITE_API_BASE_URL` — public base URL of the Render API.
+
+Render backend variables:
+
+- `SUPABASE_URL`
+- `SUPABASE_PUBLISHABLE_KEY`
+- `FRONTEND_ORIGIN` — exact Cloudflare frontend origin (no wildcard).
+
+Never put a Supabase secret/service-role key in frontend variables. This backend does not require a service-role key.
 
 ## Local development
 
-```sh
-npm install
-npm run dev
-```
+1. Install dependencies: `npm install`
+2. Start the frontend: `npm run dev`
+3. Start the API in another terminal: `npm run start:api`
+4. Configure the frontend `VITE_API_BASE_URL=http://localhost:10000` and the backend Supabase variables locally.
 
-## Planned deployment topology
+## Deployment
 
-- Frontend: Cloudflare Workers with Workers Static Assets.
-- Application/server runtime: Render.
-- Identity and database: the owner's Supabase project.
+- Cloudflare: `npm run build`, then `cf deploy ./dist`.
+- Render: build command `npm install`; start command `npm start`; health check `/health`.
 
-Deployment configuration will be documented after the Cloudflare and Render build targets have been validated.
+The Cloudflare GitHub Actions workflow expects repository secrets `CLOUDFLARE_API_TOKEN` and optionally `CLOUDFLARE_ACCOUNT_ID`, plus repository variables `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and `VITE_API_BASE_URL`.
+
+## Security
+
+All exposed Supabase tables have RLS enabled. Public users can submit inquiries and applications; admin data operations must be authenticated and authorized by Supabase RLS. Public signup must never grant an admin role.

@@ -70,7 +70,10 @@ function Articles() {
               onChange={(e) =>
                 navigate({
                   to: ".",
-                  search: (p: { q?: string; cat?: string }) => ({ ...p, q: e.target.value || undefined }),
+                  search: {
+                    q: e.target.value || undefined,
+                    cat: cat === "All" ? undefined : cat,
+                  },
                   replace: true,
                 })
               }

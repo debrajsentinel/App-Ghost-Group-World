@@ -42,14 +42,25 @@ function Careers() {
   const [type, setType] = useState("All");
   const [location, setLocation] = useState("All");
   const [pathwayQuery, setPathwayQuery] = useState("");
-  const careerPathways = useMemo(
-    () => careerFamilies.flatMap((family) => careerSectors.map((sector) => ({
-      title: `${family} · ${sector}`,
-      family,
-      sector,
-    }))).filter((path) => path.title.toLowerCase().includes(pathwayQuery.toLowerCase())).slice(0, 12),
-    [pathwayQuery],
-  );
+  const careerPathways = useMemo(() => {
+    if (!pathwayQuery.trim()) {
+      return careerFamilies.slice(0, 12).map((family, index) => ({
+        title: `${family} · ${careerSectors[index]}`,
+        family,
+        sector: careerSectors[index],
+      }));
+    }
+    return careerFamilies
+      .flatMap((family) =>
+        careerSectors.map((sector) => ({
+          title: `${family} · ${sector}`,
+          family,
+          sector,
+        })),
+      )
+      .filter((path) => path.title.toLowerCase().includes(pathwayQuery.toLowerCase()))
+      .slice(0, 12);
+  }, [pathwayQuery]);
   const [selected, setSelected] = useState<Job | null>(null);
   const [selectedPathway, setSelectedPathway] = useState<string | null>(null);
   const filtered = useMemo(

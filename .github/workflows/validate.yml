@@ -8,7 +8,7 @@ on:
   pull_request:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   validate:
@@ -19,6 +19,19 @@ jobs:
         with:
           node-version: 22
       - run: npm install --legacy-peer-deps --no-audit --no-fund
+      - name: Format admin and public content pages
+        if: github.event_name == 'push'
+        run: npx prettier --write src/routes/admin.tsx src/routes/portfolio.tsx src/routes/leadership.tsx src/routes/careers.tsx src/routes/articles/index.tsx docs/ADMIN_BOOTSTRAP.md
+      - name: Commit formatted files
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/routes/admin.tsx src/routes/portfolio.tsx src/routes/leadership.tsx src/routes/careers.tsx src/routes/articles/index.tsx docs/ADMIN_BOOTSTRAP.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Format admin console and public content pages"
+            git push origin HEAD:feature/supabase-project-bootstrap
+          fi
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test

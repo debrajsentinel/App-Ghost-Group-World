@@ -109,7 +109,10 @@ function Careers() {
             {jobs.length === 0 ? (
               <>
                 <h3 className="text-xl font-semibold text-foreground">No current openings</h3>
-                <p className="mx-auto mt-2 max-w-xl text-sm">There are no active vacancies at the moment. New opportunities will be listed here when they are officially approved.</p>
+                <p className="mx-auto mt-2 max-w-xl text-sm">
+                  There are no active vacancies at the moment. New opportunities will be listed here
+                  when they are officially approved.
+                </p>
               </>
             ) : (
               <p>No roles match those filters. Try a broader search.</p>

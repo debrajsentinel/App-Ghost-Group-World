@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { TablesInsert, TablesUpdate } from "@/integrations/supabase/types";
 import { toast } from "sonner";
@@ -274,7 +274,7 @@ function ResourceEditor({ table }: { table: ManagedTable }) {
       }
       if (table === "articles" && !editing) payload.published_at = new Date().toISOString();
       await saveRow(table, payload, editing?.id as string | undefined);
-      toast.success(editing ? "Record updated" : "Record created"); setEditing(null); await reload();
+      toast.success(editing ? "Record updated" : "Record created"); setEditing(null); setForm(defaults[table]); await reload();
     } catch (e) { toast.error(e instanceof Error ? e.message : "Save failed"); }
     finally { setSaving(false); }
   }

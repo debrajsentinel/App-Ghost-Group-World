@@ -50,7 +50,7 @@ function Careers() {
     }))).filter((path) => path.title.toLowerCase().includes(pathwayQuery.toLowerCase())).slice(0, 12),
     [pathwayQuery],
   );
-  const [selected, setSelected] = useState<Job | null>(null);
+  const [selected, setSelected] = useState<Job | null>(null);\n  const [selectedPathway, setSelectedPathway] = useState<string | null>(null);
   const filtered = useMemo(
     () =>
       jobs.filter((job) => {
@@ -152,7 +152,7 @@ function Careers() {
             <div>
               <div className="mb-4 flex items-center justify-between"><p className="text-[10px] uppercase tracking-[.2em] text-[#806d4c]">Pathway explorer</p><span className="text-xs text-[#171a18]/45">{careerPathways.length} shown</span></div>
               <div className="grid gap-2 sm:grid-cols-2">
-                {careerPathways.map((path)=> <div key={path.title} className="border border-[#171a18]/10 bg-white p-4"><p className="text-sm font-semibold">{path.family}</p><p className="mt-1 text-xs text-[#171a18]/50">{path.sector}</p></div>)}
+                {careerPathways.map((path)=> <div key={path.title} className="border border-[#171a18]/10 bg-white p-4"><p className="text-sm font-semibold">{path.family}</p><p className="mt-1 text-xs text-[#171a18]/50">{path.sector}</p><button onClick={()=>setSelectedPathway(path.title)} className="mt-4 border-b border-[#806d4c] pb-1 text-[10px] font-semibold uppercase tracking-[.12em] text-[#806d4c]">Express interest</button></div>)}
               </div>
               {careerPathways.length===0 && <p className="border border-dashed border-[#171a18]/25 p-8 text-center text-sm text-[#171a18]/55">No pathways match this search.</p>}
               <p className="mt-4 text-[10px] leading-5 text-[#171a18]/45">This catalogue is illustrative and does not represent current headcount, approved requisitions or guaranteed employment opportunities.</p>
@@ -180,7 +180,7 @@ function Careers() {
           </div>
         </div>
       </section>
-      <ApplicationDialog job={selected} onClose={() => setSelected(null)} />
+      <ApplicationDialog job={selected} onClose={() => setSelected(null)} />\n      <CareerInterestDialog pathway={selectedPathway} onClose={() => setSelectedPathway(null)} />
     </>
   );
 }
@@ -285,6 +285,63 @@ function ApplicationDialog({ job, onClose }: { job: Job | null; onClose: () => v
             className="w-full rounded-full bg-timber py-3 font-semibold text-parchment disabled:opacity-60"
           >
             {busy ? "Submitting…" : "Submit application"}
+          </button>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function CareerInterestDialog({ pathway, onClose }: { pathway: string | null; onClose: () => void }) {
+  const [busy, setBusy] = useState(false);
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!pathway) return;
+    setBusy(true);
+    const f = new FormData(e.currentTarget);
+    try {
+      await postJson("/api/career-interests", {
+        career_path: pathway,
+        name: String(f.get("name") ?? ""),
+        email: String(f.get("email") ?? ""),
+        phone: String(f.get("phone") ?? ""),
+        portfolio_url: String(f.get("portfolio_url") ?? ""),
+        cover_note: String(f.get("cover_note") ?? ""),
+      });
+      toast.success("Your career interest has been received.");
+      onClose();
+    } catch {
+      toast.error("We couldn't submit your interest. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <Dialog open={!!pathway} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="max-w-xl">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="eyebrow">Career pathway interest</p>
+            <DialogTitle className="mt-2 text-2xl">Register your interest</DialogTitle>
+            <DialogDescription className="mt-2">
+              This is an expression of interest, not an application to a currently advertised vacancy.
+            </DialogDescription>
+          </div>
+          <button onClick={onClose} aria-label="Close career interest form">
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+        <p className="mt-5 border border-border bg-secondary/40 p-3 text-sm font-medium">{pathway}</p>
+        <form onSubmit={submit} className="mt-5 space-y-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Input name="name" placeholder="Full name" required aria-label="Full name" />
+            <Input name="email" type="email" placeholder="Email address" required aria-label="Email address" />
+          </div>
+          <Input name="phone" placeholder="Phone number" required aria-label="Phone number" />
+          <Input name="portfolio_url" type="url" placeholder="Portfolio or LinkedIn URL" aria-label="Portfolio or LinkedIn URL" />
+          <Textarea name="cover_note" placeholder="Tell us about your experience and interests" rows={5} required aria-label="Career interest note" />
+          <button disabled={busy} className="w-full rounded-full bg-timber py-3 font-semibold text-parchment disabled:opacity-60">
+            {busy ? "Submitting…" : "Send career interest"}
           </button>
         </form>
       </DialogContent>

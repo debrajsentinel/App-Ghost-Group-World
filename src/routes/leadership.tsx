@@ -276,7 +276,7 @@ const board = [
     "Costa Atelier Group"
   ],
   [
-    "Nadia Al-Farsi",
+    "Nabil Al-Farsi",
     "United Arab Emirates",
     "Director · Risk & Compliance",
     "Al-Farsi Risk Advisory"
@@ -288,7 +288,7 @@ const board = [
     "Novak Engineering Collective"
   ],
   [
-    "Camila Silva",
+    "Carlos Silva",
     "Brazil",
     "Director · Communications",
     "Silva Communications House"
@@ -300,7 +300,7 @@ const board = [
     "Müller Assurance Partners"
   ],
   [
-    "Charlotte O'Connor",
+    "Charles O'Connor",
     "Ireland",
     "Director · Research & Innovation",
     "O'Connor Research Works"

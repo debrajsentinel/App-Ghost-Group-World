@@ -17,26 +17,26 @@ const executives: Profile[] = [
  {name:"Isabella Moreau",role:"Managing Director, Technical Services",focus:"Engineering & technical services",image:"https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=900&q=85",bio:"A concept profile for technical delivery, engineering services and quality assurance."},
 ];
 const board = [
- ["Helena Brooks","Board Chair · Governance & stewardship","Corporate governance"],
- ["Rohan Mehta","Deputy Chair · Strategy & investments","Portfolio oversight"],
- ["Marcus Reed","Non-Executive Director · Finance","Audit & capital"],
- ["Nadia Farouk","Non-Executive Director · Risk","Risk & compliance"],
- ["Victor Chen","Non-Executive Director · Technology","Digital transformation"],
- ["Amara Okafor","Non-Executive Director · People","People & culture"],
- ["James Whitmore","Non-Executive Director · Infrastructure","Infrastructure"],
- ["Kavya Iyer","Non-Executive Director · Trade","International commerce"],
- ["Gabriel Costa","Non-Executive Director · Architecture","Built environment"],
- ["Mei Tan","Non-Executive Director · Sustainability","Responsible growth"],
- ["Samuel Price","Non-Executive Director · Legal","Legal affairs"],
- ["Aisha Rahman","Non-Executive Director · Communications","Stakeholder relations"],
- ["Elena Petrova","Non-Executive Director · Innovation","Research & development"],
- ["Arjun Kapoor","Non-Executive Director · Operations","Operational excellence"],
- ["Claire Dubois","Non-Executive Director · Audit","Audit committee"],
+ ["Helena Brooks","Board Chair · Governance & stewardship","Corporate governance","Brooks & Vale Advisory"],
+ ["Rohan Mehta","Deputy Chair · Strategy & investments","Portfolio oversight","Mehta Capital Partners"],
+ ["Marcus Reed","Non-Executive Director · Finance","Audit & capital","Reed Financial Group"],
+ ["Nadia Farouk","Non-Executive Director · Risk","Risk & compliance","Farouk Risk Advisory"],
+ ["Victor Chen","Non-Executive Director · Technology","Digital transformation","Asterion Digital Systems"],
+ ["Amara Okafor","Non-Executive Director · People","People & culture","Okafor People Studio"],
+ ["James Whitmore","Non-Executive Director · Infrastructure","Infrastructure","Whitmore Infrastructure Group"],
+ ["Kavya Iyer","Non-Executive Director · Trade","International commerce","Iyer Global Trade"],
+ ["Gabriel Costa","Non-Executive Director · Architecture","Built environment","Costa Atelier"],
+ ["Mei Tan","Non-Executive Director · Sustainability","Responsible growth","Tan Sustainable Ventures"],
+ ["Samuel Price","Non-Executive Director · Legal","Legal affairs","Price Legal Advisory"],
+ ["Aisha Rahman","Non-Executive Director · Communications","Stakeholder relations","Rahman Communications House"],
+ ["Elias Petrov","Non-Executive Director · Innovation","Research & development","Petrov Research Labs"],
+ ["Arjun Kapoor","Non-Executive Director · Operations","Operational excellence","Kapoor Operations Group"],
+ ["Charles Dubois","Non-Executive Director · Audit","Audit committee","Dubois Audit Partners"],
 ] as const;
 const boardImages = [
  "photo-1500648767791-00dcc994a43e","photo-1580489944761-15a19d654956","photo-1519085360753-af0119f7cbe7","photo-1573496359142-b8d87734a5a2","photo-1506794778202-cad84cf45f1d",
  "photo-1534528741775-53994a69daeb","photo-1560250097-0b93528c311a","photo-1544005313-94ddf0286df2","photo-1507003211169-0a1dd7228f2d","photo-1598550874175-4d0ef436c909",
- "photo-1507591064344-4c6ce005b128","photo-1551836022-d5d88e9218df","photo-1551836022-d5d88e9218df","photo-1560250097-0b93528c311a","photo-1573496359142-b8d87734a5a2"
+ "photo-1507591064344-4c6ce005b128","photo-1551836022-d5d88e9218df","photo-1507591064344-4c6ce005b128","photo-1560250097-0b93528c311a","photo-1507003211169-0a1dd7228f2d"
 ];
 
 export const Route = createFileRoute("/leadership")({
@@ -64,7 +64,7 @@ function Leadership(){
   <section className="border-y border-white/10 bg-[#171a18] py-24">
    <div className="mx-auto max-w-[1440px] px-6 lg:px-12"><div className="mb-12 flex flex-wrap items-end justify-between gap-6"><div><p className="text-[10px] uppercase tracking-[.28em] text-[#c5ad80]">02 / Board of directors</p><h2 className="mt-4 font-display text-4xl tracking-[-.04em] sm:text-6xl">Independent perspective.<br/>Collective responsibility.</h2></div><p className="max-w-md text-sm leading-7 text-white/45">A 15-seat illustrative board model showing the breadth of experience represented across the Group's governance agenda.</p></div>
     <div className="mb-8 grid gap-4 sm:grid-cols-3"><div className="border border-white/10 p-5"><ShieldCheck className="h-5 w-5 text-[#c5ad80]"/><p className="mt-5 text-3xl font-display">15</p><p className="mt-1 text-[10px] uppercase tracking-[.17em] text-white/40">Illustrative board seats</p></div><div className="border border-white/10 p-5"><Building2 className="h-5 w-5 text-[#c5ad80]"/><p className="mt-5 text-3xl font-display">Multi-sector</p><p className="mt-1 text-[10px] uppercase tracking-[.17em] text-white/40">Experience areas</p></div><div className="border border-white/10 p-5"><ArrowUpRight className="h-5 w-5 text-[#c5ad80]"/><p className="mt-5 text-3xl font-display">Independent</p><p className="mt-1 text-[10px] uppercase tracking-[.17em] text-white/40">Governance mindset</p></div></div>
-    <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{board.map((member,i)=><article key={member[0]} className="flex items-center gap-4 border border-white/10 bg-[#101211] p-4"><img src={`https://images.unsplash.com/${boardImages[i]}?w=240&h=240&fit=crop&crop=faces&q=80`} alt="Illustrative board portrait" loading="lazy" className="h-20 w-20 shrink-0 rounded-sm object-cover grayscale-[15%]"/><div className="min-w-0"><p className="text-[8px] uppercase tracking-[.2em] text-[#c5ad80]">Board seat {String(i+1).padStart(2,"0")}</p><h3 className="mt-1 font-display text-lg">{member[0]}</h3><p className="mt-1 text-xs leading-5 text-white/55">{member[1]}</p><p className="mt-1 text-[9px] uppercase tracking-[.13em] text-white/30">Focus · {member[2]}</p></div></article>)}</div>
+    <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{board.map((member,i)=><article key={member[0]} className="flex items-center gap-4 border border-white/10 bg-[#101211] p-4"><img src={`https://images.unsplash.com/${boardImages[i]}?w=240&h=240&fit=crop&crop=faces&q=80`} alt="Illustrative board portrait" loading="lazy" className="h-20 w-20 shrink-0 rounded-sm object-cover grayscale-[15%]"/><div className="min-w-0"><p className="text-[8px] uppercase tracking-[.2em] text-[#c5ad80]">Board seat {String(i+1).padStart(2,"0")}</p><h3 className="mt-1 font-display text-lg">{member[0]}</h3><p className="mt-1 text-xs leading-5 text-white/55">{member[1]}</p><p className="mt-1 text-[9px] uppercase tracking-[.13em] text-white/30">Focus · {member[2]}</p><p className="mt-2 text-[9px] leading-4 text-[#c5ad80]/75">Concept affiliation · {member[3]}</p></div></article>)}</div>
     <p className="mt-8 border-l border-[#c5ad80]/50 pl-4 text-xs leading-6 text-white/40">These names, portraits, titles and committee assignments are fictional demonstration content. They do not identify actual directors, employees, investors or affiliated businesses.</p>
    </div>
   </section>

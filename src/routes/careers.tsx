@@ -50,7 +50,8 @@ function Careers() {
     }))).filter((path) => path.title.toLowerCase().includes(pathwayQuery.toLowerCase())).slice(0, 12),
     [pathwayQuery],
   );
-  const [selected, setSelected] = useState<Job | null>(null);\n  const [selectedPathway, setSelectedPathway] = useState<string | null>(null);
+  const [selected, setSelected] = useState<Job | null>(null);
+  const [selectedPathway, setSelectedPathway] = useState<string | null>(null);
   const filtered = useMemo(
     () =>
       jobs.filter((job) => {
@@ -180,7 +181,8 @@ function Careers() {
           </div>
         </div>
       </section>
-      <ApplicationDialog job={selected} onClose={() => setSelected(null)} />\n      <CareerInterestDialog pathway={selectedPathway} onClose={() => setSelectedPathway(null)} />
+      <ApplicationDialog job={selected} onClose={() => setSelected(null)} />
+      <CareerInterestDialog pathway={selectedPathway} onClose={() => setSelectedPathway(null)} />
     </>
   );
 }

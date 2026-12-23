@@ -138,7 +138,7 @@ const server = createServer(async (req, res) => {
     return;
   }
 
-  if (req.method !== "POST" || !["/api/inquiries", "/api/applications"].includes(url.pathname)) {
+  if (req.method !== "POST" || !["/api/inquiries", "/api/applications", "/api/career-interests"].includes(url.pathname)) {
     send(res, 404, { error: "Not found" }, cors || {});
     return;
   }
@@ -177,27 +177,57 @@ const server = createServer(async (req, res) => {
         send(res, 400, { error: "Please provide a short cover note." }, cors || {});
         return;
       }
-      const jobId = cleanText(body?.job_id, 64);
-      if (!/^[0-9a-f-]{36}$/i.test(jobId)) {
+      const application =
+        url.pathname === "/api/applications"
+          ? {
+              job_id: cleanText(body?.job_id, 64),
+              name,
+              email,
+              phone: cleanText(body?.phone, 40),
+              role: cleanText(body?.role, 160),
+              portfolio_url: cleanText(body?.portfolio_url, 500),
+              cover_note: coverNote,
+            }
+          : {
+              name,
+              email,
+              phone: cleanText(body?.phone, 40),
+              career_path: cleanText(body?.career_path, 200),
+              portfolio_url: cleanText(body?.portfolio_url, 500),
+              cover_note: coverNote,
+            };
+
+      if (
+        url.pathname === "/api/applications" &&
+        !/^[0-9a-f-]{36}$/i.test(application.job_id)
+      ) {
         send(res, 400, { error: "A valid job selection is required." }, cors || {});
         return;
       }
-      const application = {
-        job_id: jobId,
-        name,
-        email,
-        phone: cleanText(body?.phone, 40),
-        role: cleanText(body?.role, 160),
-        portfolio_url: cleanText(body?.portfolio_url, 500),
-        cover_note: coverNote,
-      };
-      await insertPublicRecord("applications", application);
+      if (
+        url.pathname === "/api/career-interests" &&
+        String(application.career_path || "").length < 3
+      ) {
+        send(res, 400, { error: "A valid career pathway is required." }, cors || {});
+        return;
+      }
+
+      await insertPublicRecord(
+        url.pathname === "/api/applications" ? "applications" : "career_interests",
+        application,
+      );
       try {
-        await sendApplicationNotification(application);
-        console.log("Application notification email sent.");
+        await sendApplicationNotification({
+          ...application,
+          role: application.role || application.career_path,
+        });
+        console.log("Career submission notification email sent.");
       } catch (notificationError) {
         // The application is already safely stored; email failure must not cause duplicate submissions.
-        console.error("Application notification email failed:", notificationError?.message || "Unknown SMTP error");
+        console.error(
+          "Career notification email failed:",
+          notificationError?.message || "Unknown SMTP error",
+        );
       }
     }
 

@@ -23,7 +23,7 @@ Render backend variables:
 
 - `SUPABASE_URL`
 - `SUPABASE_PUBLISHABLE_KEY`
-- `FRONTEND_ORIGIN` — exact Cloudflare frontend origin (no wildcard).\n- `SMTP_USER` — Gmail mailbox used by the website mailer.\n- `SMTP_APP_PASSWORD` — Gmail App Password stored only in Render environment settings.\n- `APPLICATION_NOTIFY_TO` — private application notification recipient (defaults to the configured project owner address).
+- `FRONTEND_ORIGIN` — exact Cloudflare frontend origin (no wildcard).\n- `SMTP_USER` — optional sender override; defaults to the company Gmail mailbox.\n- `SMTP_APP_PASSWORD` — required Gmail App Password stored only in Render environment settings.\n- `APPLICATION_NOTIFY_TO` — optional private application notification recipient; defaults to the project owner inbox.
 
 Never put a Supabase secret/service-role key in frontend variables. This backend does not require a service-role key.
 

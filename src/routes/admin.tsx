@@ -534,11 +534,12 @@ function Overview({ onOpen }: { onOpen: (tab: Tab) => void }) {
       supabase.from("jobs").select("id", { count: "exact", head: true }),
       supabase.from("articles").select("id", { count: "exact", head: true }),
       supabase.from("inquiries").select("id", { count: "exact", head: true }),
-      supabase.from("applications").select("id", { count: "exact", head: true }),\n      supabase.from("career_interests").select("id", { count: "exact", head: true }),
+      supabase.from("applications").select("id", { count: "exact", head: true }),
+      supabase.from("career_interests").select("id", { count: "exact", head: true }),
     ]).then((results) =>
       setCounts(
         Object.fromEntries(
-          ["divisions", "projects", "leaders", "jobs", "articles", "inquiries", "applications"].map(
+          ["divisions", "projects", "leaders", "jobs", "articles", "inquiries", "applications", "career_interests"].map(
             (k, i) => [k, results[i]?.count ?? 0],
           ),
         ),
@@ -552,7 +553,8 @@ function Overview({ onOpen }: { onOpen: (tab: Tab) => void }) {
     { key: "jobs", label: "Career openings", icon: BriefcaseBusiness },
     { key: "articles", label: "Articles", icon: Newspaper },
     { key: "inquiries", label: "Inquiries", icon: Inbox },
-    { key: "applications", label: "Applications", icon: Inbox },\n    { key: "career_interests", label: "Career interests", icon: Inbox },
+    { key: "applications", label: "Applications", icon: Inbox },
+    { key: "career_interests", label: "Career interests", icon: Inbox },
   ];
   return (
     <>
@@ -883,10 +885,21 @@ function InboxList({ kind }: { kind: "inquiries" | "applications" | "career_inte
                     className="h-9 rounded-lg border border-white/10 bg-[#101411] px-3 text-sm"
                   >
                     <option>New</option>
-                    <option>Shortlisted</option>
-                    <option>Interview</option>
-                    <option>Hired</option>
-                    <option>Rejected</option>
+                    {kind === "applications" ? (
+                      <>
+                        <option>Shortlisted</option>
+                        <option>Interview</option>
+                        <option>Hired</option>
+                        <option>Rejected</option>
+                      </>
+                    ) : (
+                      <>
+                        <option>Reviewing</option>
+                        <option>Shortlisted</option>
+                        <option>Interview</option>
+                        <option>Closed</option>
+                      </>
+                    )}
                   </select>
                 ) : null}
               </div>

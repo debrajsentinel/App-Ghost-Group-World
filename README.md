@@ -23,7 +23,10 @@ Render backend variables:
 
 - `SUPABASE_URL`
 - `SUPABASE_PUBLISHABLE_KEY`
-- `FRONTEND_ORIGIN` — exact Cloudflare frontend origin (no wildcard).\n- `SMTP_USER` — optional sender override; defaults to the company Gmail mailbox.\n- `SMTP_APP_PASSWORD` — required Gmail App Password stored only in Render environment settings.\n- `APPLICATION_NOTIFY_TO` — optional private application notification recipient; defaults to the project owner inbox.
+- `FRONTEND_ORIGIN` — exact Cloudflare frontend origin (no wildcard).
+- `SMTP_USER` — optional sender override; defaults to the company Gmail mailbox.
+- `SMTP_APP_PASSWORD` — required Gmail App Password stored only in Render environment settings.
+- `APPLICATION_NOTIFY_TO` — optional private application notification recipient; defaults to the project owner inbox.
 
 Never put a Supabase secret/service-role key in frontend variables. This backend does not require a service-role key.
 
@@ -39,7 +42,9 @@ Never put a Supabase secret/service-role key in frontend variables. This backend
 - Cloudflare: `npm run build`, then `cf deploy ./dist`.
 - Render: build command `npm install`; start command `npm start`; health check `/health`.
 
-Job applications and career-pathway interest submissions are saved to Supabase before the notification email is attempted. Career-pathway interests are stored separately from approved job applications and are visible only in the admin inbox. Configure the three SMTP variables in Render to enable private email alerts. If SMTP is unavailable, the saved application remains visible in Admin → Applications; the public applicant never receives the administrator notification address. Never commit SMTP credentials or paste them into chat.\n\nThe Cloudflare GitHub Actions workflow expects repository secrets `CLOUDFLARE_API_TOKEN` and optionally `CLOUDFLARE_ACCOUNT_ID`, plus repository variables `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and `VITE_API_BASE_URL`.
+Job applications and career-pathway interest submissions are saved to Supabase before the notification email is attempted. Career-pathway interests are stored separately from approved job applications and are visible only in the admin inbox. Configure the three SMTP variables in Render to enable private email alerts. If SMTP is unavailable, the saved application remains visible in Admin → Applications; the public applicant never receives the administrator notification address. Never commit SMTP credentials or paste them into chat.
+
+The Cloudflare GitHub Actions workflow expects repository secrets `CLOUDFLARE_API_TOKEN` and optionally `CLOUDFLARE_ACCOUNT_ID`, plus repository variables `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and `VITE_API_BASE_URL`.
 
 ## Security
 

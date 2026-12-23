@@ -123,6 +123,22 @@ function Portfolio() {
           )}
         </div>
       </section>
+      <section className="border-y border-[#c7b58e]/20 bg-[#121512] py-24 text-[#eeeae2]">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
+            <div><p className="eyebrow text-[#c7b58e]">Recognition & standards</p><h2 className="mt-4 font-display text-4xl font-bold tracking-tight md:text-5xl">A standard worth recognising.</h2><p className="mt-5 max-w-md text-sm leading-7 text-white/50">A premium awards and recognition gallery concept, ready for verified honours, certifications and industry acknowledgements to be added.</p></div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {[
+                ["01","Corporate governance","Governance and accountability recognition","Verification pending"],
+                ["02","Technical excellence","Engineering and digital capability recognition","Verification pending"],
+                ["03","Responsible enterprise","Sustainability and responsible business recognition","Verification pending"],
+                ["04","Client experience","Service quality and partnership recognition","Verification pending"],
+              ].map(([no,title,desc,status])=><article key={no} className="border border-[#c7b58e]/20 bg-white/[.025] p-6"><div className="flex items-center justify-between"><span className="font-display text-3xl text-[#c7b58e]/70">{no}</span><span className="text-[8px] uppercase tracking-[.18em] text-[#c7b58e]">{status}</span></div><h3 className="mt-8 font-display text-xl">{title}</h3><p className="mt-2 text-xs leading-6 text-white/45">{desc}</p></article>)}
+            </div>
+          </div>
+          <p className="mt-8 text-[10px] uppercase tracking-[.16em] text-white/30">No awards, certifications or third-party endorsements are claimed in this demonstration.</p>
+        </div>
+      </section>
     </>
   );
 }

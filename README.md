@@ -9,7 +9,7 @@ Corporate website for The Ghost Group, with a React frontend, a separate Node.js
 - **Identity and database:** Supabase Auth + PostgreSQL with Row Level Security.
 - **Public forms:** submissions pass through the Render API and are inserted using the Supabase publishable key under the database's public insert policies.
 
-The frontend and backend are separate deployables. The Render service exposes `/health`, `/api/health`, `/api/inquiries`, and `/api/applications`.
+The frontend and backend are separate deployables. The Render service exposes `/health`, `/api/health`, `/api/inquiries`, and `/api/applications`, and `/api/career-interests`.
 
 ## Environment variables
 
@@ -39,7 +39,7 @@ Never put a Supabase secret/service-role key in frontend variables. This backend
 - Cloudflare: `npm run build`, then `cf deploy ./dist`.
 - Render: build command `npm install`; start command `npm start`; health check `/health`.
 
-Career application records are saved to Supabase before the notification email is attempted. Configure the three SMTP variables in Render to enable private email alerts. If SMTP is unavailable, the saved application remains visible in Admin → Applications; the public applicant never receives the administrator notification address. Never commit SMTP credentials or paste them into chat.\n\nThe Cloudflare GitHub Actions workflow expects repository secrets `CLOUDFLARE_API_TOKEN` and optionally `CLOUDFLARE_ACCOUNT_ID`, plus repository variables `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and `VITE_API_BASE_URL`.
+Job applications and career-pathway interest submissions are saved to Supabase before the notification email is attempted. Career-pathway interests are stored separately from approved job applications and are visible only in the admin inbox. Configure the three SMTP variables in Render to enable private email alerts. If SMTP is unavailable, the saved application remains visible in Admin → Applications; the public applicant never receives the administrator notification address. Never commit SMTP credentials or paste them into chat.\n\nThe Cloudflare GitHub Actions workflow expects repository secrets `CLOUDFLARE_API_TOKEN` and optionally `CLOUDFLARE_ACCOUNT_ID`, plus repository variables `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and `VITE_API_BASE_URL`.
 
 ## Security
 

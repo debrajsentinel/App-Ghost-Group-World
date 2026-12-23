@@ -5,6 +5,15 @@ import { Search } from "lucide-react";
 import { articlesQuery } from "@/lib/queries";
 import { ArticleCard, PageHero } from "@/components/site/Sections";
 
+const editorialConcepts = [
+ {category:"Perspective",title:"Building a diversified group with a long-term point of view",excerpt:"A practical look at how distinct business lines can share standards, governance and a common operating philosophy.",image:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000&q=85",read:"6 min read"},
+ {category:"Technology",title:"The next operating model is connected by design",excerpt:"Why modern organisations increasingly think in systems: secure platforms, useful data and clear ownership.",image:"https://images.unsplash.com/photo-1518770660439-4636190af475?w=1000&q=85",read:"5 min read"},
+ {category:"Trade & Infrastructure",title:"The quiet architecture behind international trade",excerpt:"From documentation to logistics, reliable trade depends on coordination across many specialised disciplines.",image:"https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=1000&q=85",read:"7 min read"},
+ {category:"Built Environment",title:"Designing places that work beyond the first impression",excerpt:"A considered perspective on architecture, usability, materials and the long life of the built environment.",image:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1000&q=85",read:"4 min read"},
+ {category:"People & Culture",title:"The value of clear standards in a growing organisation",excerpt:"How thoughtful onboarding, communication and professional development help teams work with confidence.",image:"https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1000&q=85",read:"5 min read"},
+ {category:"Governance",title:"Trust is a system, not a slogan",excerpt:"A primer on accountability, risk awareness and the everyday practices that support responsible business.",image:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1000&q=85",read:"6 min read"},
+];
+
 export const Route = createFileRoute("/articles/")({
   validateSearch: z.object({ q: z.string().optional(), cat: z.string().optional() }),
   head: () => ({
@@ -105,12 +114,14 @@ function Articles() {
             )}
           </>
         ) : (
-          <div className="rounded-lg border border-dashed border-border bg-card/60 px-6 py-16 text-center">
-            <h2 className="text-2xl font-semibold">The newsroom is being prepared</h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
-              Official announcements and editorial articles will appear here after they are reviewed
-              and published by the Group.
-            </p>
+          <div>
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-5"><div><p className="eyebrow">Editorial desk · demonstration collection</p><h2 className="mt-3 font-display text-3xl font-bold md:text-4xl">Ideas shaping the way we work.</h2></div><p className="max-w-md text-xs leading-6 text-muted-foreground">These sample editorial features demonstrate the newsroom format. They are not company announcements or reports of events that have occurred.</p></div>
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {editorialConcepts.map((story,i)=><article key={story.title} className="group overflow-hidden border bg-card">
+                <div className="relative overflow-hidden"><img src={story.image} alt="Editorial concept visual" loading="lazy" className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-[1.03]"/><span className="absolute left-4 top-4 bg-black/70 px-3 py-1 text-[9px] uppercase tracking-[.16em] text-white">Concept feature {String(i+1).padStart(2,"0")}</span></div>
+                <div className="p-6"><p className="eyebrow">{story.category} · {story.read}</p><h3 className="mt-3 font-display text-2xl font-bold leading-tight">{story.title}</h3><p className="mt-4 text-sm leading-6 text-muted-foreground">{story.excerpt}</p></div>
+              </article>)}
+            </div>
           </div>
         )}
       </section>

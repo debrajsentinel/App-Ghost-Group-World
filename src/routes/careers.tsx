@@ -12,7 +12,7 @@ import { postJson } from "@/lib/api";
 import { Reveal, SectionHead } from "@/components/site/Reveal";
 
 const careerFamilies = [
-  "Software Engineering","Cybersecurity","Cloud Infrastructure","Data Engineering","Artificial Intelligence","Machine Learning","Product Management","UX & Product Design","Architecture","Civil Engineering","Project Management","Quantity Surveying","Import Operations","Export Operations","International Trade","Supply Chain","Logistics","Procurement","Finance","Accounting","Investment Research","Business Analysis","Legal Operations","Risk Management","Compliance","Human Resources","Talent Acquisition","Learning & Development","Corporate Communications","Marketing","Sales","Client Partnerships","Technical Support","Electrical Engineering","Mechanical Engineering","Renewable Energy","Quality Assurance","Facilities Management","Research & Development","Business Strategy"
+  "Software Engineering","Cybersecurity","Cloud Infrastructure","Data Engineering","Artificial Intelligence","Machine Learning","Product Management","UX & Product Design","Architecture","Civil Engineering","Project Management","Quantity Surveying","Import Operations","Export Operations","International Trade","Supply Chain","Logistics","Procurement","Finance","Accounting","Investment Research","Business Analysis","Legal Operations","Risk Management","Compliance","Human Resources","Talent Acquisition","Learning & Development","Corporate Communications","Marketing","Sales","Client Partnerships","Technical Support","Electrical Engineering","Mechanical Engineering","Renewable Energy","Quality Assurance","Facilities Management","Research & Development","Business Strategy","Corporate Security"
 ];
 const careerSectors = [
   "International Trade","Architecture & Design","Construction","Infrastructure","Technology","Cybersecurity","Cloud Services","Artificial Intelligence","Financial Services","Investment","Consulting","Manufacturing","Renewable Energy","Logistics","Supply Chain","Real Estate","Engineering","Telecommunications","Healthcare Technology","Education","Retail","Hospitality","Professional Services","Public Infrastructure","Research"
@@ -153,9 +153,9 @@ function Careers() {
           <div className="grid gap-8 lg:grid-cols-[.9fr_1.1fr]">
             <div>
               <p className="eyebrow">Career pathways · concept directory</p>
-              <h2 className="mt-4 max-w-xl font-display text-4xl font-bold tracking-tight md:text-5xl">More than 1,000 ways to build a career.</h2>
+              <h2 className="mt-4 max-w-xl font-display text-4xl font-bold tracking-tight md:text-5xl">1,025 ways to explore a career.</h2>
               <p className="mt-5 max-w-lg text-sm leading-7 text-[#171a18]/65">Explore a demonstration library of role-and-sector combinations across the Group's proposed business areas. These are career pathways, not advertised vacancies. Apply only to approved openings listed above.</p>
-              <p className="mt-4 text-[10px] uppercase tracking-[.18em] text-[#806d4c]">40 professional families × 25 sectors = 1,000 pathways</p>
+              <p className="mt-4 text-[10px] uppercase tracking-[.18em] text-[#806d4c]">41 professional families × 25 sectors = 1,025 pathways</p>
               <label className="mt-8 flex items-center gap-3 border border-[#171a18]/20 bg-white px-4">
                 <Search className="h-4 w-4 text-[#806d4c]" />
                 <input value={pathwayQuery} onChange={(e)=>setPathwayQuery(e.target.value)} placeholder="Search a career path or sector" className="h-12 w-full bg-transparent text-sm outline-none" aria-label="Search career pathways"/>

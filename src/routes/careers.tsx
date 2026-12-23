@@ -1,10 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import { BriefcaseBusiness, MapPin, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { toast } from "sonner";
-import { jobsQuery, type Job } from "@/lib/queries";
-import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { PageHero } from "@/components/site/Sections";
@@ -32,15 +29,10 @@ export const Route = createFileRoute("/careers")({
       { property: "og:type", content: "website" },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(jobsQuery),
   component: Careers,
 });
 
 function Careers() {
-  const { data: jobs } = useSuspenseQuery(jobsQuery);
-  const [query, setQuery] = useState("");
-  const [type, setType] = useState("All");
-  const [location, setLocation] = useState("All");
   const [pathwayQuery, setPathwayQuery] = useState("");
   const careerPathways = useMemo(() => {
     if (!pathwayQuery.trim()) {
@@ -61,22 +53,8 @@ function Careers() {
       .filter((path) => path.title.toLowerCase().includes(pathwayQuery.toLowerCase()))
       .slice(0, 12);
   }, [pathwayQuery]);
-  const [selected, setSelected] = useState<Job | null>(null);
   const [selectedPathway, setSelectedPathway] = useState<string | null>(null);
-  const filtered = useMemo(
-    () =>
-      jobs.filter((job) => {
-        const matchesQuery = `${job.title} ${job.department} ${job.location}`
-          .toLowerCase()
-          .includes(query.toLowerCase());
-        return (
-          matchesQuery &&
-          (type === "All" || job.role_type === type) &&
-          (location === "All" || job.location_type === location)
-        );
-      }),
-    [jobs, location, query, type],
-  );
+
 
   return (
     <>
@@ -86,75 +64,13 @@ function Careers() {
         intro="Join a team of operators, engineers, designers and strategists building enduring enterprises across global industries."
         image="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=2000&q=80"
       />
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <SectionHead
-          eyebrow="Open roles"
-          title="Find your place in the Group."
-          intro="We hire for curiosity, judgement and the willingness to take responsibility. Current openings are limited to internships and staff roles."
-        />
-        <div className="mb-10 grid gap-3 rounded-lg border bg-card p-4 md:grid-cols-[1.5fr_1fr_1fr]">
-          <label className="flex items-center gap-3 rounded-md border bg-background px-3">
-            <Search className="h-4 w-4 text-muted-foreground" />
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search roles, teams or locations"
-              className="h-10 w-full bg-transparent text-sm outline-none"
-              aria-label="Search open roles"
-            />
-          </label>
-          <select
-            value={type}
-            onChange={(e) => setType(e.target.value)}
-            className="h-10 rounded-md border bg-background px-3 text-sm"
-            aria-label="Filter by role type"
-          >
-            <option>All</option>
-            <option>Internship</option>
-            <option>Full-Time Staff</option>
-          </select>
-          <select
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
-            className="h-10 rounded-md border bg-background px-3 text-sm"
-            aria-label="Filter by work location"
-          >
-            <option>All</option>
-            <option>Remote</option>
-            <option>Hybrid</option>
-            <option>On-site</option>
-          </select>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          {filtered.map((job, i) => (
-            <Reveal key={job.id} delay={i * 0.05}>
-              <JobCard job={job} onApply={() => setSelected(job)} />
-            </Reveal>
-          ))}
-        </div>
-        {filtered.length === 0 && (
-          <div className="rounded-lg border border-dashed p-12 text-center text-muted-foreground">
-            {jobs.length === 0 ? (
-              <>
-                <h3 className="text-xl font-semibold text-foreground">No current openings</h3>
-                <p className="mx-auto mt-2 max-w-xl text-sm">
-                  There are no active vacancies at the moment. New opportunities will be listed here
-                  when they are officially approved.
-                </p>
-              </>
-            ) : (
-              <p>No roles match those filters. Try a broader search.</p>
-            )}
-          </div>
-        )}
-      </section>
       <section className="border-y bg-[#f4f1eb] py-20 text-[#171a18]">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-8 lg:grid-cols-[.9fr_1.1fr]">
             <div>
               <p className="eyebrow">Career pathways · concept directory</p>
               <h2 className="mt-4 max-w-xl font-display text-4xl font-bold tracking-tight md:text-5xl">1,025 ways to explore a career.</h2>
-              <p className="mt-5 max-w-lg text-sm leading-7 text-[#171a18]/65">Explore a demonstration library of role-and-sector combinations across the Group's proposed business areas. These are career pathways, not advertised vacancies. Apply only to approved openings listed above.</p>
+              <p className="mt-5 max-w-lg text-sm leading-7 text-[#171a18]/65">Explore a demonstration library of role-and-sector combinations across the Group's proposed business areas. These are exploratory career pathways, not advertised vacancies. Submit an expression of interest to join the future talent network.</p>
               <p className="mt-4 text-[10px] uppercase tracking-[.18em] text-[#806d4c]">41 professional families × 25 sectors = 1,025 pathways</p>
               <label className="mt-8 flex items-center gap-3 border border-[#171a18]/20 bg-white px-4">
                 <Search className="h-4 w-4 text-[#806d4c]" />
@@ -192,116 +108,8 @@ function Careers() {
           </div>
         </div>
       </section>
-      <ApplicationDialog job={selected} onClose={() => setSelected(null)} />
       <CareerInterestDialog pathway={selectedPathway} onClose={() => setSelectedPathway(null)} />
     </>
-  );
-}
-
-function JobCard({ job, onApply }: { job: Job; onApply: () => void }) {
-  return (
-    <article className="group rounded-lg border bg-card p-7 transition hover:-translate-y-1 hover:border-brass hover:shadow-elegant">
-      <div className="flex items-start justify-between gap-4">
-        <div className="rounded-md bg-secondary p-3 text-brass">
-          <BriefcaseBusiness className="h-5 w-5" />
-        </div>
-        <span className="eyebrow text-[10px]">{job.level}</span>
-      </div>
-      <h3 className="mt-6 text-2xl font-bold">{job.title}</h3>
-      <p className="mt-2 text-sm text-muted-foreground">
-        {job.department} · {job.role_type}
-      </p>
-      <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{job.description}</p>
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t pt-5">
-        <span className="flex items-center gap-2 text-xs text-muted-foreground">
-          <MapPin className="h-4 w-4 text-brass" />
-          {job.location} · {job.location_type}
-        </span>
-        <button
-          onClick={onApply}
-          className="rounded-full bg-timber px-5 py-2.5 text-sm font-semibold text-parchment transition hover:bg-stone"
-        >
-          Apply now
-        </button>
-      </div>
-    </article>
-  );
-}
-
-function ApplicationDialog({ job, onClose }: { job: Job | null; onClose: () => void }) {
-  const [busy, setBusy] = useState(false);
-  async function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (!job) return;
-    setBusy(true);
-    const f = new FormData(e.currentTarget);
-    try {
-      await postJson("/api/applications", {
-        job_id: job.id,
-        name: String(f.get("name") ?? ""),
-        email: String(f.get("email") ?? ""),
-        phone: String(f.get("phone") ?? ""),
-        role: job.title,
-        portfolio_url: String(f.get("portfolio_url") ?? ""),
-        cover_note: String(f.get("cover_note") ?? ""),
-      });
-      toast.success("Application received. Our People team will be in touch.");
-      onClose();
-    } catch {
-      toast.error("We couldn't submit your application. Please try again.");
-    } finally {
-      setBusy(false);
-    }
-  }
-  return (
-    <Dialog open={!!job} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-xl">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="eyebrow">Career application</p>
-            <DialogTitle className="mt-2 text-2xl">{job?.title}</DialogTitle>
-            <DialogDescription className="mt-2">
-              Share a few details with our People team.
-            </DialogDescription>
-          </div>
-          <button onClick={onClose} aria-label="Close application dialog">
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-        <form onSubmit={submit} className="mt-6 space-y-4">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Input name="name" placeholder="Full name" required aria-label="Full name" />
-            <Input
-              name="email"
-              type="email"
-              placeholder="Email address"
-              required
-              aria-label="Email address"
-            />
-          </div>
-          <Input name="phone" placeholder="Phone number" required aria-label="Phone number" />
-          <Input
-            name="portfolio_url"
-            type="url"
-            placeholder="Portfolio or LinkedIn URL"
-            aria-label="Portfolio or LinkedIn URL"
-          />
-          <Textarea
-            name="cover_note"
-            placeholder="Tell us why this role interests you"
-            rows={6}
-            required
-            aria-label="Cover note"
-          />
-          <button
-            disabled={busy}
-            className="w-full rounded-full bg-timber py-3 font-semibold text-parchment disabled:opacity-60"
-          >
-            {busy ? "Submitting…" : "Submit application"}
-          </button>
-        </form>
-      </DialogContent>
-    </Dialog>
   );
 }
 

@@ -534,7 +534,7 @@ function Overview({ onOpen }: { onOpen: (tab: Tab) => void }) {
       supabase.from("jobs").select("id", { count: "exact", head: true }),
       supabase.from("articles").select("id", { count: "exact", head: true }),
       supabase.from("inquiries").select("id", { count: "exact", head: true }),
-      supabase.from("applications").select("id", { count: "exact", head: true }),
+      supabase.from("applications").select("id", { count: "exact", head: true }),\n      supabase.from("career_interests").select("id", { count: "exact", head: true }),
     ]).then((results) =>
       setCounts(
         Object.fromEntries(
@@ -552,7 +552,7 @@ function Overview({ onOpen }: { onOpen: (tab: Tab) => void }) {
     { key: "jobs", label: "Career openings", icon: BriefcaseBusiness },
     { key: "articles", label: "Articles", icon: Newspaper },
     { key: "inquiries", label: "Inquiries", icon: Inbox },
-    { key: "applications", label: "Applications", icon: Inbox },
+    { key: "applications", label: "Applications", icon: Inbox },\n    { key: "career_interests", label: "Career interests", icon: Inbox },
   ];
   return (
     <>
@@ -825,7 +825,7 @@ function ResourceEditor({ table }: { table: ManagedTable }) {
   );
 }
 
-function InboxList({ kind }: { kind: "inquiries" | "applications" }) {
+function InboxList({ kind }: { kind: "inquiries" | "applications" | "career_interests" }) {
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
   async function reload() {
@@ -833,7 +833,9 @@ function InboxList({ kind }: { kind: "inquiries" | "applications" }) {
     const result =
       kind === "inquiries"
         ? await supabase.from("inquiries").select("*").order("created_at", { ascending: false })
-        : await supabase.from("applications").select("*").order("created_at", { ascending: false });
+        : kind === "applications"
+          ? await supabase.from("applications").select("*").order("created_at", { ascending: false })
+          : await supabase.from("career_interests").select("*").order("created_at", { ascending: false });
     if (result.error) toast.error(result.error.message);
     setRows((result.data ?? []) as unknown as Row[]);
     setLoading(false);
@@ -842,7 +844,7 @@ function InboxList({ kind }: { kind: "inquiries" | "applications" }) {
     void reload();
   }, [kind]);
   async function setStatus(id: string, status: string) {
-    const { error } = await supabase.from("applications").update({ status }).eq("id", id);
+    const { error } =\n      kind === "applications"\n        ? await supabase.from("applications").update({ status }).eq("id", id)\n        : await supabase.from("career_interests").update({ status }).eq("id", id);
     if (error) toast.error(error.message);
     else {
       toast.success("Application status updated");
@@ -874,7 +876,7 @@ function InboxList({ kind }: { kind: "inquiries" | "applications" }) {
                     {String(row.email ?? "")} · {new Date(String(row.created_at)).toLocaleString()}
                   </p>
                 </div>
-                {kind === "applications" ? (
+                {kind !== "inquiries" ? (
                   <select
                     value={String(row.status ?? "New")}
                     onChange={(e) => void setStatus(String(row.id), e.target.value)}
@@ -891,7 +893,7 @@ function InboxList({ kind }: { kind: "inquiries" | "applications" }) {
               <p className="mt-4 whitespace-pre-wrap text-sm leading-6 text-[#aab4aa]">
                 {String(row.message ?? row.cover_note ?? "")}
               </p>
-              <p className="mt-3 text-xs text-[#718074]">{String(row.company ?? row.role ?? "")}</p>
+              <p className="mt-3 text-xs text-[#718074]">{String(row.company ?? row.role ?? row.career_path ?? "")}</p>
             </article>
           ))
         )}

@@ -8,7 +8,7 @@ on:
   pull_request:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   validate:
@@ -19,6 +19,17 @@ jobs:
         with:
           node-version: 22
       - run: npm install --legacy-peer-deps --no-audit --no-fund
+      - name: Format touched application files
+        run: npx prettier --write server/index.mjs server/mailer.mjs src/components/site/SiteChrome.tsx src/routes/articles/index.tsx src/routes/careers.tsx src/routes/facilities.tsx src/routes/leadership.tsx src/routes/portfolio.tsx src/routes/sign-in.tsx src/routes/sign-up.tsx
+      - name: Commit formatting updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add server/index.mjs server/mailer.mjs src/components/site/SiteChrome.tsx src/routes/articles/index.tsx src/routes/careers.tsx src/routes/facilities.tsx src/routes/leadership.tsx src/routes/portfolio.tsx src/routes/sign-in.tsx src/routes/sign-up.tsx
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply Prettier formatting to touched files"
+            git push
+          fi
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test

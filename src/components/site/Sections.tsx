@@ -7,7 +7,6 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { supabase } from "@/integrations/supabase/client";
 import {
   metricsOf,
   type Article,
@@ -17,6 +16,7 @@ import {
   type Settings,
 } from "@/lib/queries";
 import { Reveal, SectionHead } from "./Reveal";
+import { postJson } from "@/lib/api";
 
 export function MetricRow({ metrics, light }: { metrics: unknown; light?: boolean }) {
   return (
@@ -310,17 +310,21 @@ export function ContactSection({ settings }: { settings: Settings }) {
     const form = e.currentTarget;
     const f = new FormData(form);
     setBusy(true);
-    const { error } = await supabase.from("inquiries").insert({
-      name: String(f.get("name") ?? ""),
-      email: String(f.get("email") ?? ""),
-      company: String(f.get("company") ?? ""),
-      subject: String(f.get("subject") ?? ""),
-      message: String(f.get("message") ?? ""),
-    });
-    setBusy(false);
-    if (error) return toast.error("We couldn't send your inquiry. Please try again.");
-    form.reset();
-    toast.success("Inquiry received. The Executive Desk will be in touch.");
+    try {
+      await postJson("/api/inquiries", {
+        name: String(f.get("name") ?? ""),
+        email: String(f.get("email") ?? ""),
+        company: String(f.get("company") ?? ""),
+        subject: String(f.get("subject") ?? ""),
+        message: String(f.get("message") ?? ""),
+      });
+      form.reset();
+      toast.success("Inquiry received. The Executive Desk will be in touch.");
+    } catch {
+      toast.error("We couldn't send your inquiry. Please try again.");
+    } finally {
+      setBusy(false);
+    }
   }
   return (
     <section id="contact" className="arch-grid scroll-mt-20 bg-timber py-28">
@@ -333,30 +337,34 @@ export function ContactSection({ settings }: { settings: Settings }) {
             intro="For partnerships, investment, media and enterprise inquiries, reach the Office of the Chief Executive directly."
           />
           <div className="space-y-6">
-            <a
-              href={`mailto:${settings.contact_email}`}
-              className="flex items-center gap-4 rounded-lg border border-parchment/10 p-5 transition hover:border-brass"
-            >
-              <Mail className="h-6 w-6 text-brass" />
-              <span>
-                <span className="block text-xs text-parchment/50">CEO Direct Desk</span>
-                <span className="font-display text-lg font-semibold text-parchment break-all">
-                  {settings.contact_email}
+            {settings.contact_email && (
+              <a
+                href={`mailto:${settings.contact_email}`}
+                className="flex items-center gap-4 rounded-lg border border-parchment/10 p-5 transition hover:border-brass"
+              >
+                <Mail className="h-6 w-6 text-brass" />
+                <span>
+                  <span className="block text-xs text-parchment/50">CEO Direct Desk</span>
+                  <span className="font-display text-lg font-semibold text-parchment break-all">
+                    {settings.contact_email}
+                  </span>
                 </span>
-              </span>
-            </a>
-            <a
-              href={`tel:${settings.contact_phone.replace(/\s/g, "")}`}
-              className="flex items-center gap-4 rounded-lg border border-parchment/10 p-5 transition hover:border-brass"
-            >
-              <Phone className="h-6 w-6 text-brass" />
-              <span>
-                <span className="block text-xs text-parchment/50">Executive Line</span>
-                <span className="font-display text-lg font-semibold text-parchment">
-                  {settings.contact_phone}
+              </a>
+            )}
+            {settings.contact_phone && (
+              <a
+                href={`tel:${settings.contact_phone.replace(/\s/g, "")}`}
+                className="flex items-center gap-4 rounded-lg border border-parchment/10 p-5 transition hover:border-brass"
+              >
+                <Phone className="h-6 w-6 text-brass" />
+                <span>
+                  <span className="block text-xs text-parchment/50">Executive Line</span>
+                  <span className="font-display text-lg font-semibold text-parchment">
+                    {settings.contact_phone}
+                  </span>
                 </span>
-              </span>
-            </a>
+              </a>
+            )}
             {settings.address && <p className="text-sm text-parchment/50">{settings.address}</p>}
           </div>
         </div>

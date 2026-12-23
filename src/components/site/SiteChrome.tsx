@@ -59,13 +59,8 @@ function Header({ path }: { path: string }) {
               {n.label}
             </Link>
           ))}
-          <Link
-            to="/"
-            hash="contact"
-            className="rounded-full bg-brass-gradient px-5 py-2.5 text-sm font-semibold text-timber-deep"
-          >
-            Executive Desk
-          </Link>
+          <Link to="/sign-in" className="text-sm font-medium text-parchment/80 transition-colors hover:text-brass">Sign In</Link>
+          <Link to="/sign-up" className="rounded-full bg-brass-gradient px-5 py-2.5 text-sm font-semibold text-timber-deep">Sign Up</Link>
         </nav>
         <button
           className="text-parchment md:hidden"
@@ -82,6 +77,10 @@ function Header({ path }: { path: string }) {
               {n.label}
             </Link>
           ))}
+          <div className="mt-3 flex gap-3 border-t border-parchment/10 pt-4">
+            <Link to="/sign-in" className="rounded-full border border-parchment/30 px-5 py-2.5 text-sm text-parchment">Sign In</Link>
+            <Link to="/sign-up" className="rounded-full bg-brass-gradient px-5 py-2.5 text-sm font-semibold text-timber-deep">Sign Up</Link>
+          </div>
         </nav>
       )}
     </header>

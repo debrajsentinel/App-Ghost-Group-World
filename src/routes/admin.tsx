@@ -32,7 +32,26 @@ type Tab =
   | "applications"
   | "settings";
 type ManagedTable = "divisions" | "projects" | "leaders" | "jobs" | "articles";
-type Row = Record<string, unknown>;
+type Row = {
+  [key: string]: unknown;
+  id?: string;
+  name?: string;
+  title?: string;
+  category?: string;
+  department?: string;
+  sector?: string;
+  slug?: string;
+  published?: boolean;
+  is_open?: boolean;
+  published_at?: string;
+  created_at?: string;
+  email?: string;
+  status?: string;
+  message?: string;
+  cover_note?: string;
+  company?: string;
+  role?: string;
+};
 type Field = {
   name: string;
   label: string;
@@ -520,7 +539,7 @@ function Overview({ onOpen }: { onOpen: (tab: Tab) => void }) {
       setCounts(
         Object.fromEntries(
           ["divisions", "projects", "leaders", "jobs", "articles", "inquiries", "applications"].map(
-            (k, i) => [k, results[i].count ?? 0],
+            (k, i) => [k, results[i]?.count ?? 0],
           ),
         ),
       ),

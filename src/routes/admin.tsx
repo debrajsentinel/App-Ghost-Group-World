@@ -30,6 +30,7 @@ type Tab =
   | "articles"
   | "inquiries"
   | "applications"
+  | "career_interests"
   | "settings";
 type ManagedTable = "divisions" | "projects" | "leaders" | "jobs" | "articles";
 type Row = {
@@ -70,6 +71,7 @@ const labels: Record<Tab, string> = {
   articles: "Articles",
   inquiries: "Inquiries",
   applications: "Applications",
+  career_interests: "Career interests",
   settings: "Site settings",
 };
 
@@ -515,6 +517,8 @@ function AdminPage() {
             <InboxList kind="inquiries" />
           ) : tab === "applications" ? (
             <InboxList kind="applications" />
+          ) : tab === "career_interests" ? (
+            <InboxList kind="career_interests" />
           ) : (
             <ResourceEditor key={tab} table={tab as ManagedTable} />
           )}
@@ -554,6 +558,7 @@ function Overview({ onOpen }: { onOpen: (tab: Tab) => void }) {
     { key: "articles", label: "Articles", icon: Newspaper },
     { key: "inquiries", label: "Inquiries", icon: Inbox },
     { key: "applications", label: "Applications", icon: Inbox },
+    { key: "career_interests", label: "Career interests", icon: Inbox },
     { key: "career_interests", label: "Career interests", icon: Inbox },
   ];
   return (
@@ -846,7 +851,10 @@ function InboxList({ kind }: { kind: "inquiries" | "applications" | "career_inte
     void reload();
   }, [kind]);
   async function setStatus(id: string, status: string) {
-    const { error } =\n      kind === "applications"\n        ? await supabase.from("applications").update({ status }).eq("id", id)\n        : await supabase.from("career_interests").update({ status }).eq("id", id);
+    const { error } =
+      kind === "applications"
+        ? await supabase.from("applications").update({ status }).eq("id", id)
+        : await supabase.from("career_interests").update({ status }).eq("id", id);
     if (error) toast.error(error.message);
     else {
       toast.success("Application status updated");

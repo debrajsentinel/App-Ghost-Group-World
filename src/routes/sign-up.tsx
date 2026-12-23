@@ -13,7 +13,7 @@ function SignUpPage() {
   const [success, setSuccess] = useState(false);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setMessage("");
-    const { data, error } = await supabase.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: window.location.origin } });
+    const { data, error } = await supabase.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: "https://ghost-group-world.pages.dev" } });
     setBusy(false);
     if (error) { setMessage(error.message); return; }
     if (data.session) { await navigate({ to: "/" }); return; }

@@ -42,7 +42,7 @@ function cleanHeader(value) {
 }
 
 export async function sendApplicationNotification(application) {
-  const username = process.env.SMTP_USER;
+  const username = process.env.SMTP_USER || "theghostcompany.pvt.ltd@gmail.com";
   const password = (process.env.SMTP_APP_PASSWORD || "").replace(/\s/g, "");
   const recipient = process.env.APPLICATION_NOTIFY_TO || "debrajdutta200@gmail.com";
   if (!username || !password) {

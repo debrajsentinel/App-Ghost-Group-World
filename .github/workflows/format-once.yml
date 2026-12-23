@@ -1,4 +1,4 @@
-name: One-time source formatter
+name: One-time source formatter # temporary automation
 
 on:
   push:

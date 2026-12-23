@@ -1,4 +1,5 @@
 import { createServer } from "node:http";
+import { sendApplicationNotification } from "./mailer.mjs";
 
 const PORT = Number(process.env.PORT || 10000);
 const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
@@ -181,7 +182,7 @@ const server = createServer(async (req, res) => {
         send(res, 400, { error: "A valid job selection is required." }, cors || {});
         return;
       }
-      await insertPublicRecord("applications", {
+      const application = {
         job_id: jobId,
         name,
         email,
@@ -189,7 +190,15 @@ const server = createServer(async (req, res) => {
         role: cleanText(body?.role, 160),
         portfolio_url: cleanText(body?.portfolio_url, 500),
         cover_note: coverNote,
-      });
+      };
+      await insertPublicRecord("applications", application);
+      try {
+        await sendApplicationNotification(application);
+        console.log("Application notification email sent.");
+      } catch (notificationError) {
+        // The application is already safely stored; email failure must not cause duplicate submissions.
+        console.error("Application notification email failed:", notificationError?.message || "Unknown SMTP error");
+      }
     }
 
     send(res, 201, { ok: true }, cors || {});

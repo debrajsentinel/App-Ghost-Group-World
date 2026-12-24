@@ -13,5 +13,10 @@ export default defineConfig({
   ],
   server: { host: "0.0.0.0", port: 5173 },
   preview: { host: "0.0.0.0" },
-  build: { outDir: "dist", sourcemap: true },
+  build: {
+    outDir: "dist",
+    sourcemap: false,
+    cssCodeSplit: true,
+    reportCompressedSize: true,
+  },
 });

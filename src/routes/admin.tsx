@@ -52,6 +52,7 @@ type Row = {
   cover_note?: string;
   company?: string;
   role?: string;
+  career_path?: string;
 };
 type Field = {
   name: string;
@@ -842,7 +843,7 @@ function InboxList({ kind }: { kind: "inquiries" | "applications" | "career_inte
         ? await supabase.from("inquiries").select("*").order("created_at", { ascending: false })
         : kind === "applications"
           ? await supabase.from("applications").select("*").order("created_at", { ascending: false })
-          : await supabase.from("career_interests").select("*").order("created_at", { ascending: false });
+          : await supabase.from("career_interests").select("id,name,email,phone,career_path,portfolio_url,cover_note,status,created_at").order("created_at", { ascending: false });
     if (result.error) toast.error(result.error.message);
     setRows((result.data ?? []) as unknown as Row[]);
     setLoading(false);
@@ -914,7 +915,7 @@ function InboxList({ kind }: { kind: "inquiries" | "applications" | "career_inte
               <p className="mt-4 whitespace-pre-wrap text-sm leading-6 text-[#aab4aa]">
                 {String(row.message ?? row.cover_note ?? "")}
               </p>
-              <p className="mt-3 text-xs text-[#718074]">{String(row.company ?? row.role ?? row.career_path ?? "")}</p>
+              <p className="mt-3 text-xs text-[#718074]">{String(row.company ?? row.role ?? row["career_path"] ?? "")}</p>
             </article>
           ))
         )}

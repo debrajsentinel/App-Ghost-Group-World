@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import { toast } from "sonner";
+import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { PageHero } from "@/components/site/Sections";
@@ -34,25 +35,38 @@ export const Route = createFileRoute("/careers")({
 
 function Careers() {
   const [pathwayQuery, setPathwayQuery] = useState("");
-  const careerPathways = useMemo(() => {
-    if (!pathwayQuery.trim()) {
-      return careerFamilies.slice(0, 12).map((family, index) => ({
-        title: `${family} · ${careerSectors[index]}`,
-        family,
-        sector: careerSectors[index],
-      }));
-    }
-    return careerFamilies
-      .flatMap((family) =>
+  const [debouncedQuery, setDebouncedQuery] = useState("");
+  const [page, setPage] = useState(1);
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setDebouncedQuery(pathwayQuery.trim().toLowerCase());
+      setPage(1);
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [pathwayQuery]);
+  const allCareerPathways = useMemo(
+    () =>
+      careerFamilies.flatMap((family) =>
         careerSectors.map((sector) => ({
           title: `${family} · ${sector}`,
           family,
           sector,
         })),
-      )
-      .filter((path) => path.title.toLowerCase().includes(pathwayQuery.toLowerCase()))
-      .slice(0, 12);
-  }, [pathwayQuery]);
+      ),
+    [],
+  );
+  const filteredPathways = useMemo(
+    () =>
+      debouncedQuery
+        ? allCareerPathways.filter((path) =>
+            path.title.toLowerCase().includes(debouncedQuery),
+          )
+        : allCareerPathways,
+    [allCareerPathways, debouncedQuery],
+  );
+  const pageSize = 12;
+  const pageCount = Math.max(1, Math.ceil(filteredPathways.length / pageSize));
+  const careerPathways = filteredPathways.slice((page - 1) * pageSize, page * pageSize);
   const [selectedPathway, setSelectedPathway] = useState<string | null>(null);
 
 
@@ -62,7 +76,7 @@ function Careers() {
         eyebrow="People & Culture"
         title="Build what should last."
         intro="Join a team of operators, engineers, designers and strategists building enduring enterprises across global industries."
-        image="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=2000&q=80"
+        image="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=2000&q=80&auto=format&fit=crop"
       />
       <section className="border-y bg-[#f4f1eb] py-20 text-[#171a18]">
         <div className="mx-auto max-w-7xl px-6">
@@ -78,11 +92,18 @@ function Careers() {
               </label>
             </div>
             <div>
-              <div className="mb-4 flex items-center justify-between"><p className="text-[10px] uppercase tracking-[.2em] text-[#806d4c]">Pathway explorer</p><span className="text-xs text-[#171a18]/45">{careerPathways.length} shown</span></div>
+              <div className="mb-4 flex items-center justify-between"><p className="text-[10px] uppercase tracking-[.2em] text-[#806d4c]">Pathway explorer</p><span className="text-xs text-[#171a18]/45">{filteredPathways.length} matches · page {page} of {pageCount}</span></div>
               <div className="grid gap-2 sm:grid-cols-2">
                 {careerPathways.map((path)=> <div key={path.title} className="border border-[#171a18]/10 bg-white p-4"><p className="text-sm font-semibold">{path.family}</p><p className="mt-1 text-xs text-[#171a18]/50">{path.sector}</p><button onClick={()=>setSelectedPathway(path.title)} className="mt-4 border-b border-[#806d4c] pb-1 text-[10px] font-semibold uppercase tracking-[.12em] text-[#806d4c]">Express interest</button></div>)}
               </div>
               {careerPathways.length===0 && <p className="border border-dashed border-[#171a18]/25 p-8 text-center text-sm text-[#171a18]/55">No pathways match this search.</p>}
+              {filteredPathways.length > pageSize && (
+                <nav className="mt-5 flex items-center justify-between gap-3" aria-label="Career pathway pages">
+                  <button type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={page === 1} className="border border-[#171a18]/20 px-4 py-2 text-xs disabled:opacity-40">Previous</button>
+                  <span className="text-xs text-[#171a18]/55">Showing {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, filteredPathways.length)} of {filteredPathways.length}</span>
+                  <button type="button" onClick={() => setPage((current) => Math.min(pageCount, current + 1))} disabled={page === pageCount} className="border border-[#171a18]/20 px-4 py-2 text-xs disabled:opacity-40">Next</button>
+                </nav>
+              )}
               <p className="mt-4 text-[10px] leading-5 text-[#171a18]/45">This catalogue is illustrative and does not represent current headcount, approved requisitions or guaranteed employment opportunities.</p>
             </div>
           </div>

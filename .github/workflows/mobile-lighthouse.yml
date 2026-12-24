@@ -1,0 +1,33 @@
+name: Mobile Lighthouse audit
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - perf/mobile-performance-pass
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-lighthouse-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse-mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Audit production site with Lighthouse mobile emulation
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://ghost-group-world.pages.dev/
+            https://ghost-group-world.pages.dev/portfolio
+            https://ghost-group-world.pages.dev/leadership
+            https://ghost-group-world.pages.dev/careers
+            https://ghost-group-world.pages.dev/articles
+          runs: 3
+          uploadArtifacts: true
+          temporaryPublicStorage: false

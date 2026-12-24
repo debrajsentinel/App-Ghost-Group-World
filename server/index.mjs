@@ -108,6 +108,7 @@ async function insertPublicRecord(table, record) {
     method: "POST",
     headers,
     body: JSON.stringify(record),
+    signal: AbortSignal.timeout(8_000),
   });
 
   if (!response.ok) {

@@ -105,6 +105,42 @@ export type Database = {
         };
         Relationships: [];
       };
+      career_interests: {
+        Row: {
+          id: string;
+          name: string;
+          email: string;
+          phone: string | null;
+          career_path: string;
+          portfolio_url: string | null;
+          cover_note: string;
+          status: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          name: string;
+          email: string;
+          phone?: string | null;
+          career_path: string;
+          portfolio_url?: string | null;
+          cover_note: string;
+          status?: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          email?: string;
+          phone?: string | null;
+          career_path?: string;
+          portfolio_url?: string | null;
+          cover_note?: string;
+          status?: string;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
       divisions: {
         Row: {
           category: string;

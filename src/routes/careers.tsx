@@ -76,7 +76,7 @@ function Careers() {
         eyebrow="People & Culture"
         title="Build what should last."
         intro="Join a team of operators, engineers, designers and strategists building enduring enterprises across global industries."
-        image="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=2000&q=80"
+        image="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=2000&q=80&auto=format&fit=crop"
       />
       <section className="border-y bg-[#f4f1eb] py-20 text-[#171a18]">
         <div className="mx-auto max-w-7xl px-6">

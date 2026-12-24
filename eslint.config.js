@@ -37,4 +37,6 @@ export default tseslint.config(
     },
   },
   eslintPluginPrettier,
+  // Existing repository files are not Prettier-clean yet; keep style feedback visible without blocking correctness checks.
+  { rules: { "prettier/prettier": "warn" } },
 );

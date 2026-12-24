@@ -78,7 +78,7 @@ function ArticlePage() {
         />
       )}
       <div className="mx-auto max-w-3xl space-y-6 px-6 py-16 text-lg leading-[1.85] text-foreground/85">
-        {a.body.split(/\n\n+/).map((p, i) => (
+        {(a.body ?? "").split(/\n\n+/).map((p, i) => (
           <p key={i}>{p}</p>
         ))}
         <div className="flex flex-wrap gap-2 border-t pt-8">

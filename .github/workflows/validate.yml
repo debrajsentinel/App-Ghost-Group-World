@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - feature/supabase-project-bootstrap
+      - feat/corporate-client-experience
   pull_request:
 
 concurrency:

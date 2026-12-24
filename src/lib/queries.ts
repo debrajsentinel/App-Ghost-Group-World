@@ -29,7 +29,11 @@ async function run<D>(
 export const settingsQuery = queryOptions({
   queryKey: ["settings"],
   queryFn: async (): Promise<Settings> => {
-    const { data, error } = await supabase.from("settings").select("*").eq("id", 1).single();
+    const { data, error } = await supabase
+      .from("settings")
+      .select("id,contact_email,contact_phone,address,hero_headline,hero_subheadline,stats")
+      .eq("id", 1)
+      .single();
     if (error) throw new Error(error.message);
     return data as Settings;
   },
@@ -40,18 +44,30 @@ export const leadersQuery = queryOptions({
     run(
       supabase
         .from("leaders")
-        .select("*")
+        .select("id,name,title,bio,photo_url,email,phone,nationality,is_ceo,is_board,sort_order,created_at")
         .order("is_ceo", { ascending: false })
         .order("sort_order"),
     ),
 });
 export const divisionsQuery = queryOptions({
   queryKey: ["divisions"],
-  queryFn: () => run(supabase.from("divisions").select("*").order("sort_order")),
+  queryFn: () =>
+    run(
+      supabase
+        .from("divisions")
+        .select("id,name,category,summary,description,cover_url,metrics,featured,sort_order,created_at")
+        .order("sort_order"),
+    ),
 });
 export const projectsQuery = queryOptions({
   queryKey: ["projects"],
-  queryFn: () => run(supabase.from("projects").select("*").order("sort_order")),
+  queryFn: () =>
+    run(
+      supabase
+        .from("projects")
+        .select("id,name,sector,tagline,summary,cover_url,tags,metrics,featured,sort_order,created_at")
+        .order("sort_order"),
+    ),
 });
 export const articlesQuery = queryOptions({
   queryKey: ["articles", "published"],
@@ -59,7 +75,7 @@ export const articlesQuery = queryOptions({
     run(
       supabase
         .from("articles")
-        .select("*")
+        .select("id,title,slug,excerpt,category,cover_url,published_at,reading_minutes,tags,author,published,created_at")
         .eq("published", true)
         .order("published_at", { ascending: false }),
     ),
@@ -70,7 +86,7 @@ export const articleQuery = (slug: string) =>
     queryFn: async (): Promise<Article | null> => {
       const { data, error } = await supabase
         .from("articles")
-        .select("*")
+        .select("id,title,slug,excerpt,body,category,cover_url,published_at,reading_minutes,tags,author,published,created_at")
         .eq("slug", slug)
         .eq("published", true)
         .maybeSingle();
@@ -84,7 +100,7 @@ export const jobsQuery = queryOptions({
     run(
       supabase
         .from("jobs")
-        .select("*")
+        .select("id,title,department,description,level,location,location_type,role_type,is_open,created_at")
         .eq("is_open", true)
         .order("created_at", { ascending: false }),
     ),

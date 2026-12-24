@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { PageHero } from "@/components/site/Sections";
 import { postJson } from "@/lib/api";
-import { careerRoleCatalogQuery, jobsQuery, type CareerRole, type Job } from "@/lib/queries";
+import { careerRoleCatalogQuery, globalRecruitmentMarketsQuery, jobsQuery, type CareerRole, type Job } from "@/lib/queries";
 import { Reveal, SectionHead } from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/careers")({
@@ -32,11 +32,13 @@ export const Route = createFileRoute("/careers")({
 function Careers() {
   const { data: jobs } = useSuspenseQuery(jobsQuery);
   const { data: careerRoles } = useSuspenseQuery(careerRoleCatalogQuery);
+  const { data: markets } = useSuspenseQuery(globalRecruitmentMarketsQuery);
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);
   const [pathwayQuery, setPathwayQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [page, setPage] = useState(1);
   const [selectedPathway, setSelectedPathway] = useState<CareerRole | null>(null);
+  const [marketQuery, setMarketQuery] = useState("");
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -56,6 +58,13 @@ function Careers() {
     );
   }, [careerRoles, debouncedQuery]);
 
+  const filteredMarkets = useMemo(() => {
+    const q = marketQuery.trim().toLowerCase();
+    if (!q) return markets;
+    return markets.filter((market) => [market.market_name, market.country_name, market.currency_code].join(" ").toLowerCase().includes(q));
+  }, [markets, marketQuery]);
+
+  const approvedTarget = markets.reduce((total, market) => total + market.approved_positions_min, 0);
   const pageSize = 12;
   const pageCount = Math.max(1, Math.ceil(filteredPathways.length / pageSize));
   const careerPathways = filteredPathways.slice((page - 1) * pageSize, page * pageSize);
@@ -75,6 +84,38 @@ function Careers() {
           <span className="text-xs text-muted-foreground">{jobs.length} active {jobs.length === 1 ? "role" : "roles"}</span>
         </div>
         {jobs.length ? <div className="mt-8 grid gap-4 md:grid-cols-2">{jobs.map((job)=><article key={job.id} className="rounded-lg border bg-card p-6"><div className="flex flex-wrap gap-2 text-[10px] uppercase tracking-[.12em] text-muted-foreground"><span>{job.department}</span><span>·</span><span>{job.level}</span><span>·</span><span>{job.location_type}</span></div><h3 className="mt-4 text-xl font-semibold">{job.title}</h3><p className="mt-2 text-xs text-muted-foreground">{job.location} · {job.role_type}</p><p className="mt-4 line-clamp-4 text-sm leading-6 text-muted-foreground">{job.description}</p><button type="button" onClick={()=>setSelectedJob(job)} className="mt-6 rounded-full bg-timber px-5 py-3 text-xs font-semibold uppercase tracking-[.12em] text-parchment">Apply for this role</button></article>)}</div> : <div className="mt-8 border border-dashed border-border p-8"><p className="font-semibold">No active vacancies are currently published.</p><p className="mt-2 text-sm leading-6 text-muted-foreground">You can still explore the career pathways below and register interest for future opportunities.</p></div>}
+      </section>
+      <section className="mx-auto max-w-7xl px-6 py-16">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="eyebrow">Global recruitment · approved allocation</p>
+            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight md:text-5xl">117 recruitment markets.</h2>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">The Group's recruitment approval register lists a minimum target of 1,500 positions for each market, limited to Mid-level and Associate levels. These are approved recruitment allocations—not a count of individually published, currently open jobs.</p>
+          </div>
+          <div className="min-w-40 border-l pl-5">
+            <p className="text-3xl font-semibold">{markets.length}</p>
+            <p className="text-xs text-muted-foreground">Published markets</p>
+          </div>
+        </div>
+        <div className="mt-8 grid gap-3 sm:grid-cols-3">
+          <div className="border bg-card p-5"><p className="text-2xl font-semibold">{approvedTarget.toLocaleString("en-IN")}+</p><p className="mt-1 text-xs text-muted-foreground">Minimum approved recruitment target across markets</p></div>
+          <div className="border bg-card p-5"><p className="text-2xl font-semibold">Mid-level</p><p className="mt-1 text-xs text-muted-foreground">Approved level</p></div>
+          <div className="border bg-card p-5"><p className="text-2xl font-semibold">Associate</p><p className="mt-1 text-xs text-muted-foreground">Approved level</p></div>
+        </div>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+          <div><p className="text-sm font-semibold">Market register</p><p className="mt-1 text-xs text-muted-foreground">Currency codes are shown per market. Salary research is pending; no salary offer is implied.</p></div>
+          <input value={marketQuery} onChange={(e) => setMarketQuery(e.target.value)} placeholder="Search country or currency" aria-label="Search recruitment markets" className="h-11 w-full max-w-sm border bg-background px-4 text-sm outline-none focus:ring-2 focus:ring-ring" />
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredMarkets.map((market) => <article key={market.id} className="border bg-card p-4">
+            <div className="flex items-start justify-between gap-3"><div><h3 className="font-semibold">{market.market_name}</h3><p className="mt-1 text-xs text-muted-foreground">{market.country_name}</p></div><span className="border px-2 py-1 text-[10px] font-semibold tracking-wide">{market.currency_code}</span></div>
+            <p className="mt-4 text-lg font-semibold">{market.approved_positions_min.toLocaleString("en-IN")}+ <span className="text-xs font-normal text-muted-foreground">approved target</span></p>
+            <p className="mt-1 text-xs text-muted-foreground">{market.approved_levels.join(" · ")}</p>
+            <p className="mt-3 text-[10px] uppercase tracking-[.12em] text-[#806d4c]">Salary research pending</p>
+          </article>)}
+        </div>
+        {filteredMarkets.length === 0 && <p className="mt-4 border border-dashed p-6 text-center text-sm text-muted-foreground">No markets match this search.</p>}
+        <p className="mt-5 text-xs leading-5 text-muted-foreground">Approval register dated 24 December 2026. Individual job openings, work locations, compensation bands and application windows will be published only after role-level verification. The market target does not create an individual vacancy.</p>
       </section>
       <section className="border-y bg-[#f4f1eb] py-20 text-[#171a18]">
         <div className="mx-auto max-w-7xl px-6">

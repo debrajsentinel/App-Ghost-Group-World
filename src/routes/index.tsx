@@ -9,20 +9,9 @@ import {
   Sparkles,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { groupPlatforms } from "@/lib/group-platform";
 
-const divisions = [
-  ["01", "Commerce", "Global trade, retail systems and merchant infrastructure."],
-  ["02", "Intelligence", "Applied AI, sovereign cloud and decision systems."],
-  ["03", "Infrastructure", "Architecture, real estate and the places economies need."],
-  ["04", "Capital", "Treasury, payments and long-horizon investment."],
-  ["05", "Frontier", "Energy, life sciences and the next industrial edge."],
-];
-const metrics = [
-  ["42", "Markets connected"],
-  ["07", "Operating platforms"],
-  ["1200+", "Enterprise relationships"],
-  ["01", "Long-term mandate"],
-];
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -93,11 +82,16 @@ function Home() {
         </div>
       </section>
       <section className="mx-auto max-w-[1440px] border-b border-white/10 px-6 py-12 lg:px-12">
-        <div className="grid grid-cols-2 gap-y-8 sm:grid-cols-4">
-          {metrics.map(([value, label]) => (
-            <div key={label} className="border-l border-white/15 pl-5 first:border-0">
-              <p className="font-display text-3xl tracking-tight text-[#d8c6a0]">{value}</p>
-              <p className="mt-2 text-[10px] uppercase tracking-[.22em] text-white/40">{label}</p>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["Trade & commerce", "Cross-border sourcing and commercial coordination."],
+            ["Built environment", "Architecture, engineering and project development."],
+            ["Technology & security", "Digital platforms, cloud and defensive security."],
+            ["Finance & strategy", "Research, planning and disciplined decision support."],
+          ].map(([label, detail]) => (
+            <div key={label} className="border-l border-white/15 pl-5">
+              <p className="font-display text-xl tracking-tight text-[#d8c6a0]">{label}</p>
+              <p className="mt-2 text-xs leading-6 text-white/40">{detail}</p>
             </div>
           ))}
         </div>
@@ -144,19 +138,20 @@ function Home() {
               </h2>
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-white/45">
-              Five platforms. Dozens of capabilities. A single standard for how we build.
+              Explore each business vertical, its leverage points and the way its work is governed.
             </p>
           </div>
-          <div className="grid border-t border-white/10 md:grid-cols-5">
-            {divisions.map(([num, name, text]) => (
+          <div className="grid border-t border-white/10 md:grid-cols-4">
+            {groupPlatforms.slice(0, 4).map((platform) => (
               <Link
-                to="/portfolio"
-                key={num}
+                to="/inside-the-group/$division"
+                params={{ division: platform.slug }}
+                key={platform.slug}
                 className="group border-b border-white/10 p-6 pl-0 transition hover:bg-white/[.03] md:border-b-0 md:border-r md:p-8 md:pl-6 first:md:pl-0"
               >
-                <span className="text-[10px] tracking-[.25em] text-[#b7a27d]">{num}</span>
-                <h3 className="mt-16 font-display text-2xl tracking-tight">{name}</h3>
-                <p className="mt-4 text-sm leading-relaxed text-white/45">{text}</p>
+                <span className="text-[10px] tracking-[.25em] text-[#b7a27d]">{platform.number}</span>
+                <h3 className="mt-16 font-display text-2xl tracking-tight">{platform.name}</h3>
+                <p className="mt-4 text-sm leading-relaxed text-white/45">{platform.short}</p>
                 <ArrowRight className="mt-12 h-4 w-4 text-[#b7a27d] transition group-hover:translate-x-2" />
               </Link>
             ))}
@@ -201,6 +196,22 @@ function Home() {
         </div>
       </section>
       <section className="border-y border-white/10 bg-[#e7e2d8] py-28 text-[#111315] lg:py-36">
+        <div className="mx-auto max-w-[1440px] px-6 pb-16 lg:px-12">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Link to="/inside-the-group" className="border border-[#111315]/15 p-7 transition hover:bg-[#111315] hover:text-white">
+              <p className="text-[10px] uppercase tracking-[.2em] text-[#8b6f3f]">Inside the Group</p>
+              <h3 className="mt-4 font-display text-3xl">Eight business platforms.</h3>
+              <p className="mt-3 text-sm opacity-60">Explore each vertical, its capabilities and individual leverage points.</p>
+              <ArrowRight className="mt-8 h-4 w-4"/>
+            </Link>
+            <Link to="/group-performance" className="border border-[#111315]/15 p-7 transition hover:bg-[#111315] hover:text-white">
+              <p className="text-[10px] uppercase tracking-[.2em] text-[#8b6f3f]">Performance & governance</p>
+              <h3 className="mt-4 font-display text-3xl">Group performance at a glance.</h3>
+              <p className="mt-3 text-sm opacity-60">Review approved reporting indicators and the framework behind them.</p>
+              <ArrowRight className="mt-8 h-4 w-4"/>
+            </Link>
+          </div>
+        </div>
         <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
           <div className="grid gap-14 lg:grid-cols-[.8fr_1.2fr]">
             <div>

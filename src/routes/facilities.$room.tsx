@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { headquartersRooms } from "@/lib/group-platform";
+import { headquartersRooms, type HeadquartersRoom } from "@/lib/group-platform";
 
 export const Route = createFileRoute("/facilities/$room")({
   loader: ({ params }) => {
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/facilities/$room")({
 });
 
 function RoomDetail() {
-  const { room } = Route.useLoaderData();
+  const { room } = Route.useLoaderData() as { room: HeadquartersRoom };
   const index = headquartersRooms.findIndex((item) => item.slug === room.slug);
   const next = headquartersRooms[(index + 1) % headquartersRooms.length]!;
   return <main className="min-h-screen bg-[#0b0c0d] text-[#e9e7e2]">

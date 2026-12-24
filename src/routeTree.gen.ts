@@ -17,6 +17,10 @@ import { Route as SignUpRouteImport } from './routes/sign-up'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FacilitiesRouteImport } from './routes/facilities'
+import { Route as FacilitiesRoomRouteImport } from './routes/facilities.$room'
+import { Route as InsideTheGroupRouteImport } from './routes/inside-the-group'
+import { Route as InsideTheGroupDivisionRouteImport } from './routes/inside-the-group.$division'
+import { Route as GroupPerformanceRouteImport } from './routes/group-performance'
 import { Route as LeadershipRouteImport } from './routes/leadership'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as ArticlesIndexRouteImport } from './routes/articles/index'
@@ -62,6 +66,26 @@ const FacilitiesRoute = FacilitiesRouteImport.update({
   path: '/facilities',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FacilitiesRoomRoute = FacilitiesRoomRouteImport.update({
+  id: '/facilities/$room',
+  path: '/facilities/$room',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsideTheGroupRoute = InsideTheGroupRouteImport.update({
+  id: '/inside-the-group',
+  path: '/inside-the-group',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsideTheGroupDivisionRoute = InsideTheGroupDivisionRouteImport.update({
+  id: '/inside-the-group/$division',
+  path: '/inside-the-group/$division',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GroupPerformanceRoute = GroupPerformanceRouteImport.update({
+  id: '/group-performance',
+  path: '/group-performance',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LeadershipRoute = LeadershipRouteImport.update({
   id: '/leadership',
   path: '/leadership',
@@ -92,6 +116,10 @@ export interface FileRoutesByFullPath {
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/facilities': typeof FacilitiesRoute
+  '/facilities/$room': typeof FacilitiesRoomRoute
+  '/inside-the-group': typeof InsideTheGroupRoute
+  '/inside-the-group/$division': typeof InsideTheGroupDivisionRoute
+  '/group-performance': typeof GroupPerformanceRoute
   '/leadership': typeof LeadershipRoute
   '/portfolio': typeof PortfolioRoute
   '/articles/$slug': typeof ArticlesSlugRoute
@@ -105,6 +133,10 @@ export interface FileRoutesByTo {
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/facilities': typeof FacilitiesRoute
+  '/facilities/$room': typeof FacilitiesRoomRoute
+  '/inside-the-group': typeof InsideTheGroupRoute
+  '/inside-the-group/$division': typeof InsideTheGroupDivisionRoute
+  '/group-performance': typeof GroupPerformanceRoute
   '/leadership': typeof LeadershipRoute
   '/portfolio': typeof PortfolioRoute
   '/articles/$slug': typeof ArticlesSlugRoute
@@ -119,6 +151,10 @@ export interface FileRoutesById {
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/facilities': typeof FacilitiesRoute
+  '/facilities/$room': typeof FacilitiesRoomRoute
+  '/inside-the-group': typeof InsideTheGroupRoute
+  '/inside-the-group/$division': typeof InsideTheGroupDivisionRoute
+  '/group-performance': typeof GroupPerformanceRoute
   '/leadership': typeof LeadershipRoute
   '/portfolio': typeof PortfolioRoute
   '/articles/$slug': typeof ArticlesSlugRoute
@@ -135,6 +171,10 @@ export interface FileRouteTypes {
     | '/careers'
     | '/contact'
     | '/facilities'
+    | '/facilities/$room'
+    | '/inside-the-group'
+    | '/inside-the-group/$division'
+    | '/group-performance'
     | '/leadership'
     | '/portfolio'
     | '/articles/$slug'
@@ -148,6 +188,10 @@ export interface FileRouteTypes {
     | '/careers'
     | '/contact'
     | '/facilities'
+    | '/facilities/$room'
+    | '/inside-the-group'
+    | '/inside-the-group/$division'
+    | '/group-performance'
     | '/leadership'
     | '/portfolio'
     | '/articles/$slug'
@@ -159,6 +203,10 @@ export interface FileRouteTypes {
     | '/careers'
     | '/contact'
     | '/facilities'
+    | '/facilities/$room'
+    | '/inside-the-group'
+    | '/inside-the-group/$division'
+    | '/group-performance'
     | '/leadership'
     | '/portfolio'
     | '/articles/$slug'
@@ -174,6 +222,10 @@ export interface RootRouteChildren {
   CareersRoute: typeof CareersRoute
   ContactRoute: typeof ContactRoute
   FacilitiesRoute: typeof FacilitiesRoute
+  FacilitiesRoomRoute: typeof FacilitiesRoomRoute
+  InsideTheGroupRoute: typeof InsideTheGroupRoute
+  InsideTheGroupDivisionRoute: typeof InsideTheGroupDivisionRoute
+  GroupPerformanceRoute: typeof GroupPerformanceRoute
   LeadershipRoute: typeof LeadershipRoute
   PortfolioRoute: typeof PortfolioRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
@@ -238,6 +290,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FacilitiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/facilities/$room': {
+      id: '/facilities/$room'
+      path: '/facilities/$room'
+      fullPath: '/facilities/$room'
+      preLoaderRoute: typeof FacilitiesRoomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inside-the-group': {
+      id: '/inside-the-group'
+      path: '/inside-the-group'
+      fullPath: '/inside-the-group'
+      preLoaderRoute: typeof InsideTheGroupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inside-the-group/$division': {
+      id: '/inside-the-group/$division'
+      path: '/inside-the-group/$division'
+      fullPath: '/inside-the-group/$division'
+      preLoaderRoute: typeof InsideTheGroupDivisionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/group-performance': {
+      id: '/group-performance'
+      path: '/group-performance'
+      fullPath: '/group-performance'
+      preLoaderRoute: typeof GroupPerformanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/leadership': {
       id: '/leadership'
       path: '/leadership'
@@ -278,6 +358,10 @@ const rootRouteChildren: RootRouteChildren = {
   CareersRoute: CareersRoute,
   ContactRoute: ContactRoute,
   FacilitiesRoute: FacilitiesRoute,
+  FacilitiesRoomRoute: FacilitiesRoomRoute,
+  InsideTheGroupRoute: InsideTheGroupRoute,
+  InsideTheGroupDivisionRoute: InsideTheGroupDivisionRoute,
+  GroupPerformanceRoute: GroupPerformanceRoute,
   LeadershipRoute: LeadershipRoute,
   PortfolioRoute: PortfolioRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,

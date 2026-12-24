@@ -72,6 +72,8 @@ function ArticlePage() {
         <img
           src={a.cover_url}
           alt=""
+          loading="lazy"
+          decoding="async"
           className="mx-auto -mt-px aspect-[21/9] w-full max-w-6xl object-cover"
         />
       )}

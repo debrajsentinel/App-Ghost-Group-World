@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { groupPlatforms } from "@/lib/group-platform";
+import { groupPlatforms, type GroupPlatform } from "@/lib/group-platform";
 
 export const Route = createFileRoute("/inside-the-group/$division")({
   loader: ({ params }) => {
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/inside-the-group/$division")({
 });
 
 function PlatformDetail() {
-  const { platform } = Route.useLoaderData();
+  const { platform } = Route.useLoaderData() as { platform: GroupPlatform };
   const index = groupPlatforms.findIndex((item) => item.slug === platform.slug);
   const next = groupPlatforms[(index + 1) % groupPlatforms.length]!;
   return <main className="min-h-screen bg-[#0b0c0d] text-[#e9e7e2]">

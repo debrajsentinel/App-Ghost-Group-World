@@ -68,7 +68,7 @@ function Portfolio() {
       <PageHero
         eyebrow="Portfolio & Industries"
         title="An ecosystem of enduring enterprises."
-        intro="Explore the business divisions and ventures that make up The Ghost Group."
+        intro="Explore the Group’s business platforms, specialist capabilities and delivery disciplines."
         image="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=2000&q=80&auto=format&fit=crop"
       />
       <section className="mx-auto max-w-7xl px-6 py-24">
@@ -79,7 +79,7 @@ function Portfolio() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {divisionConcepts.map(([name,description,image],i)=><article key={name} className="group overflow-hidden border bg-card">
               <img src={image} alt="Illustrative industry visual" loading="lazy" className="aspect-[5/4] w-full object-cover transition duration-700 group-hover:scale-[1.03]"/>
-              <div className="p-5"><p className="eyebrow">Concept division {String(i+1).padStart(2,"0")}</p><h3 className="mt-3 font-display text-xl font-bold">{name}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{description}</p></div>
+              <div className="p-5"><p className="eyebrow">Capability area {String(i+1).padStart(2,"0")}</p><h3 className="mt-3 font-display text-xl font-bold">{name}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{description}</p></div>
             </article>)}
           </div>
         )}
@@ -93,7 +93,7 @@ function Portfolio() {
             <div className="grid gap-5 md:grid-cols-2">
               {projectConcepts.map(([name,sector,description,image],i)=><article key={name} className="grid overflow-hidden border border-white/10 bg-white/[.025] sm:grid-cols-[.9fr_1.1fr]">
                 <img src={image} alt="Illustrative project visual" loading="lazy" className="h-full min-h-56 w-full object-cover"/>
-                <div className="p-6"><p className="text-[9px] uppercase tracking-[.2em] text-[#c7b58e]">Concept venture {String(i+1).padStart(2,"0")}</p><p className="mt-3 text-[10px] uppercase tracking-[.16em] text-white/35">{sector}</p><h3 className="mt-3 font-display text-2xl">{name}</h3><p className="mt-4 text-sm leading-6 text-white/45">{description}</p></div>
+                <div className="p-6"><p className="text-[9px] uppercase tracking-[.2em] text-[#c7b58e]">Delivery capability {String(i+1).padStart(2,"0")}</p><p className="mt-3 text-[10px] uppercase tracking-[.16em] text-white/35">{sector}</p><h3 className="mt-3 font-display text-2xl">{name}</h3><p className="mt-4 text-sm leading-6 text-white/45">{description}</p></div>
               </article>)}
             </div>
           )}
@@ -141,8 +141,6 @@ function Portfolio() {
               <div><p className="text-[10px] uppercase tracking-[.2em] text-[#c7b58e]">Recognition register</p><h3 className="mt-5 font-display text-2xl">Verified honours and certifications.</h3><p className="mt-3 max-w-xl text-sm leading-7 text-white/45">Public recognition records will be added with the awarding organisation, award title, year and supporting evidence. No unverified awards or endorsements are presented as achievements.</p></div>
             </div>      </div>
           </div>
-          
-        </div>
       </section>
     </>
   );

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import { toast } from "sonner";
@@ -7,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { PageHero } from "@/components/site/Sections";
 import { postJson } from "@/lib/api";
+import { jobsQuery, type Job } from "@/lib/queries";
 import { Reveal, SectionHead } from "@/components/site/Reveal";
 
 const careerFamilies = [
@@ -17,6 +19,7 @@ const careerSectors = [
 ];
 
 export const Route = createFileRoute("/careers")({
+  loader: ({ context: { queryClient } }) => queryClient.ensureQueryData(jobsQuery),
   head: () => ({
     meta: [
       { title: "Careers — The Ghost Group Of Companies" },
@@ -34,6 +37,8 @@ export const Route = createFileRoute("/careers")({
 });
 
 function Careers() {
+  const { data: jobs } = useSuspenseQuery(jobsQuery);
+  const [selectedJob, setSelectedJob] = useState<Job | null>(null);
   const [pathwayQuery, setPathwayQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [page, setPage] = useState(1);
@@ -78,13 +83,20 @@ function Careers() {
         intro="Join a team of operators, engineers, designers and strategists building enduring enterprises across global industries."
         image="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=2000&q=80&auto=format&fit=crop"
       />
+      <section className="mx-auto max-w-7xl px-6 pb-16 pt-20">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div><p className="eyebrow">Recruitment</p><h2 className="mt-3 font-display text-4xl font-bold tracking-tight md:text-5xl">Current opportunities.</h2><p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">Only roles published and marked open in the recruitment system appear here. Each listing includes a direct application flow.</p></div>
+          <span className="text-xs text-muted-foreground">{jobs.length} active {jobs.length === 1 ? "role" : "roles"}</span>
+        </div>
+        {jobs.length ? <div className="mt-8 grid gap-4 md:grid-cols-2">{jobs.map((job)=><article key={job.id} className="rounded-lg border bg-card p-6"><div className="flex flex-wrap gap-2 text-[10px] uppercase tracking-[.12em] text-muted-foreground"><span>{job.department}</span><span>·</span><span>{job.level}</span><span>·</span><span>{job.location_type}</span></div><h3 className="mt-4 text-xl font-semibold">{job.title}</h3><p className="mt-2 text-xs text-muted-foreground">{job.location} · {job.role_type}</p><p className="mt-4 line-clamp-4 text-sm leading-6 text-muted-foreground">{job.description}</p><button type="button" onClick={()=>setSelectedJob(job)} className="mt-6 rounded-full bg-timber px-5 py-3 text-xs font-semibold uppercase tracking-[.12em] text-parchment">Apply for this role</button></article>)}</div> : <div className="mt-8 border border-dashed border-border p-8"><p className="font-semibold">No active vacancies are currently published.</p><p className="mt-2 text-sm leading-6 text-muted-foreground">You can still explore the career pathways below and register interest for future opportunities.</p></div>}
+      </section>
       <section className="border-y bg-[#f4f1eb] py-20 text-[#171a18]">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-8 lg:grid-cols-[.9fr_1.1fr]">
             <div>
-              <p className="eyebrow">Career pathways · concept directory</p>
+              <p className="eyebrow">Careers · opportunities & talent network</p>
               <h2 className="mt-4 max-w-xl font-display text-4xl font-bold tracking-tight md:text-5xl">1,025 ways to explore a career.</h2>
-              <p className="mt-5 max-w-lg text-sm leading-7 text-[#171a18]/65">Explore a demonstration library of role-and-sector combinations across the Group's proposed business areas. These are exploratory career pathways, not advertised vacancies. Submit an expression of interest to join the future talent network.</p>
+              <p className="mt-5 max-w-lg text-sm leading-7 text-[#171a18]/65">Explore career pathways across the Group’s business areas. Current vacancies are listed separately above; if a suitable role is not open, you can register your interest in the talent network.</p>
               <p className="mt-4 text-[10px] uppercase tracking-[.18em] text-[#806d4c]">41 professional families × 25 sectors = 1,025 pathways</p>
               <label className="mt-8 flex items-center gap-3 border border-[#171a18]/20 bg-white px-4">
                 <Search className="h-4 w-4 text-[#806d4c]" />
@@ -104,7 +116,7 @@ function Careers() {
                   <button type="button" onClick={() => setPage((current) => Math.min(pageCount, current + 1))} disabled={page === pageCount} className="border border-[#171a18]/20 px-4 py-2 text-xs disabled:opacity-40">Next</button>
                 </nav>
               )}
-              <p className="mt-4 text-[10px] leading-5 text-[#171a18]/45">This catalogue is illustrative and does not represent current headcount, approved requisitions or guaranteed employment opportunities.</p>
+              <p className="mt-4 text-[10px] leading-5 text-[#171a18]/45">Pathways are talent-network categories, not advertised vacancies. A pathway submission records interest and does not represent a job offer or guarantee of employment.</p>
             </div>
           </div>
         </div>
@@ -130,7 +142,43 @@ function Careers() {
         </div>
       </section>
       <CareerInterestDialog pathway={selectedPathway} onClose={() => setSelectedPathway(null)} />
+      <JobApplicationDialog job={selectedJob} onClose={() => setSelectedJob(null)} />
     </>
+  );
+}
+
+function JobApplicationDialog({ job, onClose }: { job: Job | null; onClose: () => void }) {
+  const [busy, setBusy] = useState(false);
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!job) return;
+    setBusy(true);
+    const f = new FormData(e.currentTarget);
+    try {
+      await postJson("/api/applications", {
+        job_id: job.id,
+        role: job.title,
+        name: String(f.get("name") ?? ""),
+        email: String(f.get("email") ?? ""),
+        phone: String(f.get("phone") ?? ""),
+        portfolio_url: String(f.get("portfolio_url") ?? ""),
+        cover_note: String(f.get("cover_note") ?? ""),
+      });
+      toast.success("Your application has been submitted.");
+      onClose();
+    } catch {
+      toast.error("We couldn't submit your application. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <Dialog open={!!job} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="max-w-xl">
+        <div className="flex items-start justify-between gap-4"><div><p className="eyebrow">Job application</p><DialogTitle className="mt-2 text-2xl">{job?.title}</DialogTitle><DialogDescription className="mt-2">Submit your details for this published vacancy. Your information will be reviewed by the recruitment team.</DialogDescription></div><button type="button" onClick={onClose} aria-label="Close application form"><X className="h-5 w-5"/></button></div>
+        <form onSubmit={submit} className="mt-5 space-y-4"><div className="grid gap-4 sm:grid-cols-2"><Input name="name" placeholder="Full name" required aria-label="Full name"/><Input name="email" type="email" placeholder="Email address" required aria-label="Email address"/></div><Input name="phone" placeholder="Phone number" required aria-label="Phone number"/><Input name="portfolio_url" type="url" placeholder="Portfolio or LinkedIn URL" aria-label="Portfolio or LinkedIn URL"/><Textarea name="cover_note" placeholder="Tell us how your experience relates to this role" rows={5} required aria-label="Cover note"/><p className="text-xs leading-5 text-muted-foreground">By submitting, you confirm that the information is accurate and may be used to assess this application. Do not include sensitive personal information.</p><button disabled={busy} className="w-full rounded-full bg-timber py-3 font-semibold text-parchment disabled:opacity-60">{busy ? "Submitting…" : "Submit application"}</button></form>
+      </DialogContent>
+    </Dialog>
   );
 }
 

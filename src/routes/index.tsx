@@ -46,6 +46,8 @@ function Home() {
         <img
           src="/ghost-campus-hero.jpg"
           alt="The Ghost Group headquarters exterior"
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover opacity-60"
         />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,12,13,.94)_0%,rgba(11,12,13,.62)_48%,rgba(11,12,13,.15)_100%)]" />
@@ -167,6 +169,8 @@ function Home() {
             <img
               src="/ghost-boardroom.jpg"
               alt="The Ghost Group main boardroom"
+              loading="lazy"
+              decoding="async"
               className="aspect-[16/10] w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0b0c0d]/80 via-transparent to-transparent" />

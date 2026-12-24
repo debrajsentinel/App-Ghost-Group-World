@@ -5,20 +5,20 @@ import { DivisionsGrid, PageHero, ProjectsShowcase } from "@/components/site/Sec
 import { Reveal, SectionHead } from "@/components/site/Reveal";
 
 const divisionConcepts = [
-  ["International Trade & Import–Export","Cross-border sourcing, trade coordination, distribution and commercial partnerships.","https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=1200&q=85"],
-  ["Architecture & Built Environment","Architectural thinking, spatial planning, design coordination and project delivery.","https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1200&q=85"],
-  ["Technical & Engineering Services","Technical consulting, engineering support, systems integration and quality-led delivery.","https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&q=85"],
-  ["Technology & Cybersecurity","Digital platforms, secure infrastructure, automation and technology advisory.","https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=85"],
-  ["Infrastructure & Project Development","Project planning, delivery partnerships and infrastructure-oriented services.","https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=85"],
-  ["Finance & Investment Research","Commercial analysis, financial planning and investment research capabilities.","https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=85"],
-  ["Energy & Sustainability","Energy transition concepts, resource efficiency and sustainability-oriented projects.","https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1200&q=85"],
-  ["Business & Strategic Advisory","Business transformation, market research and cross-sector strategic support.","https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1200&q=85"],
+  ["International Trade & Import–Export","Cross-border sourcing, trade coordination, distribution and commercial partnerships.","https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=1200&q=85&auto=format&fit=crop"],
+  ["Architecture & Built Environment","Architectural thinking, spatial planning, design coordination and project delivery.","https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1200&q=85&auto=format&fit=crop"],
+  ["Technical & Engineering Services","Technical consulting, engineering support, systems integration and quality-led delivery.","https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&q=85&auto=format&fit=crop"],
+  ["Technology & Cybersecurity","Digital platforms, secure infrastructure, automation and technology advisory.","https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=85&auto=format&fit=crop"],
+  ["Infrastructure & Project Development","Project planning, delivery partnerships and infrastructure-oriented services.","https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=85&auto=format&fit=crop"],
+  ["Finance & Investment Research","Commercial analysis, financial planning and investment research capabilities.","https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=85&auto=format&fit=crop"],
+  ["Energy & Sustainability","Energy transition concepts, resource efficiency and sustainability-oriented projects.","https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1200&q=85&auto=format&fit=crop"],
+  ["Business & Strategic Advisory","Business transformation, market research and cross-sector strategic support.","https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1200&q=85&auto=format&fit=crop"],
 ];
 const projectConcepts = [
-  ["Meridian Trade Network","International trade · concept framework","A proposed operating model for connecting suppliers, documentation, freight coordination and commercial partners.","https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=1400&q=85"],
-  ["Atria Built Environments","Architecture · design study","An illustrative design programme exploring thoughtful spaces, material choices and long-life building principles.","https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1400&q=85"],
-  ["Sentinel Digital Systems","Technology · systems concept","A conceptual portfolio for secure digital infrastructure, automation and resilient technology services.","https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=85"],
-  ["Northstar Infrastructure","Infrastructure · development concept","A sample project narrative showing how planning, engineering and delivery disciplines can work together.","https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1400&q=85"],
+  ["Meridian Trade Network","International trade · concept framework","A proposed operating model for connecting suppliers, documentation, freight coordination and commercial partners.","https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=1400&q=85&auto=format&fit=crop"],
+  ["Atria Built Environments","Architecture · design study","An illustrative design programme exploring thoughtful spaces, material choices and long-life building principles.","https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1400&q=85&auto=format&fit=crop"],
+  ["Sentinel Digital Systems","Technology · systems concept","A conceptual portfolio for secure digital infrastructure, automation and resilient technology services.","https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=85&auto=format&fit=crop"],
+  ["Northstar Infrastructure","Infrastructure · development concept","A sample project narrative showing how planning, engineering and delivery disciplines can work together.","https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1400&q=85&auto=format&fit=crop"],
 ];
 
 export const Route = createFileRoute("/portfolio")({
@@ -68,7 +68,7 @@ function Portfolio() {
         eyebrow="Portfolio & Industries"
         title="An ecosystem of enduring enterprises."
         intro="Explore the business divisions and ventures that make up The Ghost Group."
-        image="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=2000&q=80"
+        image="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=2000&q=80&auto=format&fit=crop"
       />
       <section className="mx-auto max-w-7xl px-6 py-24">
         <SectionHead eyebrow="Divisions" title="Industry verticals" />

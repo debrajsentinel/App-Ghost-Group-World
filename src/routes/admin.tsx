@@ -573,9 +573,9 @@ function Overview({ onOpen }: { onOpen: (tab: Tab) => void }) {
       </p>
       <div className="mt-7 grid gap-4 sm:grid-cols-3">
         {[
-          { label: "Planned role profiles", value: counts.planned_role_profiles ?? "—", note: "Catalogue only · not vacancies" },
-          { label: "Verified open vacancies", value: counts.open_jobs ?? "—", note: "Published job records accepting applications" },
-          { label: "Published catalogue vacancies", value: counts.published_catalog_vacancies ?? "—", note: "Approved roles from the role catalogue" },
+          { label: "Planned role profiles", value: counts['planned_role_profiles'] ?? "—", note: "Catalogue only · not vacancies" },
+          { label: "Verified open vacancies", value: counts['open_jobs'] ?? "—", note: "Published job records accepting applications" },
+          { label: "Published catalogue vacancies", value: counts['published_catalog_vacancies'] ?? "—", note: "Approved roles from the role catalogue" },
         ].map((item) => (
           <div key={item.label} className="rounded-xl border border-[#b79a61]/25 bg-[#b79a61]/5 p-5">
             <p className="text-xs uppercase tracking-[.16em] text-[#bca778]">{item.label}</p>

@@ -141,6 +141,63 @@ export type Database = {
         };
         Relationships: [];
       };
+      career_role_catalog: {
+        Row: {
+          id: string;
+          role_title: string;
+          department: string;
+          wing: string;
+          seniority_level: string;
+          location: string;
+          employment_type: string;
+          salary_min_inr: number;
+          salary_max_inr: number;
+          salary_basis: string;
+          record_type: string;
+          publication_status: string;
+          is_actual_vacancy: boolean;
+          description: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          role_title: string;
+          department: string;
+          wing: string;
+          seniority_level: string;
+          location?: string;
+          employment_type?: string;
+          salary_min_inr: number;
+          salary_max_inr: number;
+          salary_basis?: string;
+          record_type?: string;
+          publication_status?: string;
+          is_actual_vacancy?: boolean;
+          description: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          role_title?: string;
+          department?: string;
+          wing?: string;
+          seniority_level?: string;
+          location?: string;
+          employment_type?: string;
+          salary_min_inr?: number;
+          salary_max_inr?: number;
+          salary_basis?: string;
+          record_type?: string;
+          publication_status?: string;
+          is_actual_vacancy?: boolean;
+          description?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       divisions: {
         Row: {
           category: string;

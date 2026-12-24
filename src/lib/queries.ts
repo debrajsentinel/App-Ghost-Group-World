@@ -8,6 +8,7 @@ export type Division = T["divisions"]["Row"];
 export type Project = T["projects"]["Row"];
 export type Article = Omit<T["articles"]["Row"], "body"> & { body?: string };
 export type Job = T["jobs"]["Row"];
+export type CareerRole = T["career_role_catalog"]["Row"];
 export type Settings = T["settings"]["Row"];
 export type Metric = { label: string; value: string };
 
@@ -94,6 +95,18 @@ export const articleQuery = (slug: string) =>
       return data;
     },
   });
+export const careerRoleCatalogQuery = queryOptions({
+  queryKey: ["career-role-catalog"],
+  queryFn: () =>
+    run(
+      supabase
+        .from("career_role_catalog")
+        .select("id,role_title,department,wing,seniority_level,location,employment_type,salary_min_inr,salary_max_inr,salary_basis,record_type,publication_status,is_actual_vacancy,description,created_at,updated_at")
+        .order("department")
+        .order("role_title"),
+    ),
+});
+
 export const jobsQuery = queryOptions({
   queryKey: ["jobs", "open"],
   queryFn: () =>

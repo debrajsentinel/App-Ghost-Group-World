@@ -16,10 +16,10 @@ const divisionConcepts = [
   ["Business & Strategic Advisory","Business transformation, market research and cross-sector strategic support.","https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1200&q=85&auto=format&fit=crop"],
 ];
 const projectConcepts = [
-  ["Meridian Trade Network","International trade · concept framework","A proposed operating model for connecting suppliers, documentation, freight coordination and commercial partners.","https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=1400&q=85&auto=format&fit=crop"],
-  ["Atria Built Environments","Architecture · design study","An illustrative design programme exploring thoughtful spaces, material choices and long-life building principles.","https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1400&q=85&auto=format&fit=crop"],
-  ["Sentinel Digital Systems","Technology · systems concept","A conceptual portfolio for secure digital infrastructure, automation and resilient technology services.","https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=85&auto=format&fit=crop"],
-  ["Northstar Infrastructure","Infrastructure · development concept","A sample project narrative showing how planning, engineering and delivery disciplines can work together.","https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1400&q=85&auto=format&fit=crop"],
+  ["Trade programme design","International trade · delivery capability","Trade operations require supplier qualification, clear documentation, logistics coordination and accountable counterparties.","https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=1400&q=85&auto=format&fit=crop"],
+  ["Built-environment delivery","Architecture · design capability","Architecture and project delivery bring together design intent, engineering coordination and long-term performance.","https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1400&q=85&auto=format&fit=crop"],
+  ["Secure digital systems","Technology · systems capability","Secure digital services depend on resilient architecture, controlled access, automation and operational assurance.","https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=85&auto=format&fit=crop"],
+  ["Infrastructure development","Infrastructure · project capability","Project development combines feasibility, partner coordination, programme controls and accountable delivery.","https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1400&q=85&auto=format&fit=crop"],
 ];
 
 export const Route = createFileRoute("/portfolio")({
@@ -86,7 +86,7 @@ function Portfolio() {
       </section>
       <section className="arch-grid bg-timber py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <SectionHead light eyebrow="Flagship Projects" title="Selected Ventures" />
+          <SectionHead light eyebrow="Project delivery" title="Capabilities that move projects forward" />
           {projects.length ? (
             <ProjectsShowcase projects={projects} />
           ) : (
@@ -137,16 +137,11 @@ function Portfolio() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
             <div><p className="eyebrow text-[#c7b58e]">Recognition & standards</p><h2 className="mt-4 font-display text-4xl font-bold tracking-tight md:text-5xl">A standard worth recognising.</h2><p className="mt-5 max-w-md text-sm leading-7 text-white/50">A record of independently verifiable honours, professional standards and industry acknowledgements.</p></div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {[
-                ["01","Corporate governance","Governance and accountability recognition","Verification pending"],
-                ["02","Technical excellence","Engineering and digital capability recognition","Verification pending"],
-                ["03","Responsible enterprise","Sustainability and responsible business recognition","Verification pending"],
-                ["04","Client experience","Service quality and partnership recognition","Verification pending"],
-              ].map(([no,title,desc,status])=><article key={no} className="border border-[#c7b58e]/20 bg-white/[.025] p-6"><div className="flex items-center justify-between"><span className="font-display text-3xl text-[#c7b58e]/70">{no}</span><span className="text-[8px] uppercase tracking-[.18em] text-[#c7b58e]">{status}</span></div><h3 className="mt-8 font-display text-xl">{title}</h3><p className="mt-2 text-xs leading-6 text-white/45">{desc}</p></article>)}
-            </div>
+            <div className="flex min-h-64 items-center border border-[#c7b58e]/20 bg-white/[.025] p-8">
+              <div><p className="text-[10px] uppercase tracking-[.2em] text-[#c7b58e]">Recognition register</p><h3 className="mt-5 font-display text-2xl">Verified honours and certifications.</h3><p className="mt-3 max-w-xl text-sm leading-7 text-white/45">Public recognition records will be added with the awarding organisation, award title, year and supporting evidence. No unverified awards or endorsements are presented as achievements.</p></div>
+            </div>      </div>
           </div>
-          <p className="mt-8 text-[10px] uppercase tracking-[.16em] text-white/30">Awards, certifications and third-party endorsements are listed only after verification and approval for publication.</p>
+          
         </div>
       </section>
     </>

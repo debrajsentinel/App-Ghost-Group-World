@@ -198,6 +198,57 @@ export type Database = {
         };
         Relationships: [];
       };
+      global_recruitment_markets: {
+        Row: {
+          id: string;
+          market_name: string;
+          country_name: string;
+          currency_code: string;
+          approved_positions_min: number;
+          approved_levels: string[];
+          approval_status: string;
+          publication_status: string;
+          approval_document_name: string;
+          approval_date: string;
+          authorized_by: string;
+          salary_data_status: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          market_name: string;
+          country_name: string;
+          currency_code: string;
+          approved_positions_min?: number;
+          approved_levels?: string[];
+          approval_status?: string;
+          publication_status?: string;
+          approval_document_name?: string;
+          approval_date?: string;
+          authorized_by?: string;
+          salary_data_status?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          market_name?: string;
+          country_name?: string;
+          currency_code?: string;
+          approved_positions_min?: number;
+          approved_levels?: string[];
+          approval_status?: string;
+          publication_status?: string;
+          approval_document_name?: string;
+          approval_date?: string;
+          authorized_by?: string;
+          salary_data_status?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       divisions: {
         Row: {
           category: string;

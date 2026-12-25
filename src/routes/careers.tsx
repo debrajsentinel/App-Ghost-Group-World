@@ -51,7 +51,7 @@ function Careers() {
   const eligibleCareerRoles = useMemo(() => careerRoles.filter((role) => {
     const level = role.seniority_level.trim().toLowerCase();
     const title = role.role_title.trim().toLowerCase();
-    const allowedLevel = level === "management" || level === "mid-level" || level === "mid level" || level === "associate";
+    const allowedLevel = level === "management" || level === "mid-level" || level === "mid level" || level === "associate" || level === "low-level";
     const seniorLeadershipTitle = /\b(ceo|cto|coo|cfo|chro|ciso|chief|president|vice president|executive|executive director|director general|managing director|general manager|director|department head|wing head|head of)\\b/i.test(title);
     return allowedLevel && !seniorLeadershipTitle;
   }), [careerRoles]);
@@ -98,7 +98,7 @@ function Careers() {
           <div>
             <p className="eyebrow">Global recruitment · approved allocation</p>
             <h2 className="mt-3 font-display text-4xl font-bold tracking-tight md:text-5xl">117 recruitment markets.</h2>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">The Group's recruitment approval register lists a minimum target of 1,500 positions for each market, limited to Mid-level and Associate levels. These are approved recruitment allocations—not a count of individually published, currently open jobs.</p>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">The Group's recruitment approval register lists a minimum target of 1,500 positions for each market, limited to Mid-level, Associate and Low-level roles. These are approved recruitment allocations—not a count of individually published, currently open jobs.</p>
           </div>
           <div className="min-w-40 border-l pl-5">
             <p className="text-3xl font-semibold">{markets.length}</p>
@@ -109,6 +109,7 @@ function Careers() {
           <div className="border bg-card p-5"><p className="text-2xl font-semibold">{approvedTarget.toLocaleString("en-IN")}+</p><p className="mt-1 text-xs text-muted-foreground">Minimum approved recruitment target across markets</p></div>
           <div className="border bg-card p-5"><p className="text-2xl font-semibold">Mid-level</p><p className="mt-1 text-xs text-muted-foreground">Approved level</p></div>
           <div className="border bg-card p-5"><p className="text-2xl font-semibold">Associate</p><p className="mt-1 text-xs text-muted-foreground">Approved level</p></div>
+          <div className="border bg-card p-5"><p className="text-2xl font-semibold">Low-level</p><p className="mt-1 text-xs text-muted-foreground">Approved level</p></div>
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
           <div><p className="text-sm font-semibold">Market register</p><p className="mt-1 text-xs text-muted-foreground">Currency codes are shown per market. Salary research is pending; no salary offer is implied.</p></div>
@@ -123,7 +124,7 @@ function Careers() {
           </article>)}
         </div>
         {filteredMarkets.length === 0 && <p className="mt-4 border border-dashed p-6 text-center text-sm text-muted-foreground">No markets match this search.</p>}
-        <p className="mt-5 text-xs leading-5 text-muted-foreground">Approval register dated 24 December 2026. Individual job openings, work locations, compensation bands and application windows will be published only after role-level verification. The market target does not create an individual vacancy.</p>
+        <p className="mt-5 text-xs leading-5 text-muted-foreground">Revised approval register dated 25 December 2026 (Ref: TGG/GRA/2026/1225-01). Individual job openings, work locations, compensation bands and application windows will be published only after role-level verification. The market target does not create an individual vacancy.</p>
       </section>
       <section className="border-y bg-[#f4f1eb] py-20 text-[#171a18]">
         <div className="mx-auto max-w-7xl px-6">
@@ -131,8 +132,8 @@ function Careers() {
             <div>
               <p className="eyebrow">Careers · planned role catalogue</p>
               <h2 className="mt-4 max-w-xl font-display text-4xl font-bold tracking-tight md:text-5xl">Explore approved-level career pathways.</h2>
-              <p className="mt-5 max-w-lg text-sm leading-7 text-[#171a18]/65">Browse Mid-level and Associate planning profiles across departments and Group wings. CEO, CTO, directors, general managers and other senior leadership positions are excluded. These are planning profiles—not live vacancies. You may register interest for future consideration.</p>
-              <p className="mt-4 text-[10px] uppercase tracking-[.18em] text-[#806d4c]">{eligibleCareerRoles.length.toLocaleString("en-IN")} eligible role profiles · Mid-level and Associate only</p>
+              <p className="mt-5 max-w-lg text-sm leading-7 text-[#171a18]/65">Browse Mid-level, Associate and Low-level planning profiles across departments and Group wings. CEO, CTO, directors, general managers and other senior leadership positions are excluded. These are planning profiles—not live vacancies. You may register interest for future consideration.</p>
+              <p className="mt-4 text-[10px] uppercase tracking-[.18em] text-[#806d4c]">{eligibleCareerRoles.length.toLocaleString("en-IN")} eligible role profiles · three approved levels</p>
               <label className="mt-8 flex items-center gap-3 border border-[#171a18]/20 bg-white px-4">
                 <Search className="h-4 w-4 text-[#806d4c]" />
                 <input value={pathwayQuery} onChange={(e)=>setPathwayQuery(e.target.value)} placeholder="Search title, department, wing or level" className="h-12 w-full bg-transparent text-sm outline-none" aria-label="Search planned roles"/>
@@ -145,7 +146,7 @@ function Careers() {
                   <p className="text-sm font-semibold">{role.role_title}</p>
                   <p className="mt-1 text-xs text-[#171a18]/55">{role.department} · {role.wing}</p>
                   <p className="mt-2 text-[10px] uppercase tracking-[.12em] text-[#806d4c]">{role.seniority_level.toLowerCase() === "management" ? "Mid-level" : role.seniority_level} · Planned role profile</p>
-                  <p className="mt-3 text-xs font-medium">Indicative estimate: ₹{(role.salary_min_inr / 100000).toFixed(0)}L–₹{(role.salary_max_inr / 100000).toFixed(0)}L / year</p>
+                  <p className="mt-3 text-xs font-medium">{role.salary_min_inr > 0 && role.salary_max_inr > 0 ? `Indicative estimate: ₹${(role.salary_min_inr / 100000).toFixed(0)}L–₹${(role.salary_max_inr / 100000).toFixed(0)}L / year` : "Compensation research pending"}</p>
                   <button type="button" onClick={()=>setSelectedPathway(role)} className="mt-4 border-b border-[#806d4c] pb-1 text-[10px] font-semibold uppercase tracking-[.12em] text-[#806d4c]">Register interest</button>
                 </article>)}
               </div>
@@ -265,7 +266,7 @@ function CareerInterestDialog({ role, onClose }: { role: CareerRole | null; onCl
         {role && <div className="mt-5 border border-border bg-secondary/40 p-4">
           <p className="font-semibold">{role.role_title}</p>
           <p className="mt-1 text-sm text-muted-foreground">{role.department} · {role.wing} · {role.seniority_level}</p>
-          <p className="mt-2 text-xs text-muted-foreground">Indicative estimate: ₹{(role.salary_min_inr / 100000).toFixed(0)}L–₹{(role.salary_max_inr / 100000).toFixed(0)}L annually</p>
+          <p className="mt-2 text-xs text-muted-foreground">{role.salary_min_inr > 0 && role.salary_max_inr > 0 ? `Indicative estimate: ₹${(role.salary_min_inr / 100000).toFixed(0)}L–₹${(role.salary_max_inr / 100000).toFixed(0)}L annually` : "Compensation research pending"}</p>
         </div>}
         <form onSubmit={submit} className="mt-5 space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">

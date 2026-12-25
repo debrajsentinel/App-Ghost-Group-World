@@ -52,7 +52,7 @@ function Careers() {
     const level = role.seniority_level.trim().toLowerCase();
     const title = role.role_title.trim().toLowerCase();
     const allowedLevel = level === "management" || level === "mid-level" || level === "mid level" || level === "associate" || level === "low-level";
-    const seniorLeadershipTitle = /\b(ceo|cto|coo|cfo|chro|ciso|chief|president|vice president|executive|executive director|director general|managing director|general manager|director|department head|wing head|head of)\\b/i.test(title);
+    const seniorLeadershipTitle = /\b(ceo|cto|coo|cfo|chro|ciso|chief|president|vice president|executive|executive director|director general|managing director|general manager|director|department head|wing head|head of)\b/i.test(title);
     return allowedLevel && !seniorLeadershipTitle;
   }), [careerRoles]);
 

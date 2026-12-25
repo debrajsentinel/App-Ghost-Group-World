@@ -541,10 +541,13 @@ function Overview({ onOpen }: { onOpen: (tab: Tab) => void }) {
       supabase.from("inquiries").select("id", { count: "exact", head: true }),
       supabase.from("applications").select("id", { count: "exact", head: true }),
       supabase.from("career_interests").select("id", { count: "exact", head: true }),
+      supabase.from("career_role_catalog").select("id", { count: "exact", head: true }),
+      supabase.from("jobs").select("id", { count: "exact", head: true }).eq("is_open", true),
+      supabase.from("career_role_catalog").select("id", { count: "exact", head: true }).eq("is_actual_vacancy", true).eq("publication_status", "published"),
     ]).then((results) =>
       setCounts(
         Object.fromEntries(
-          ["divisions", "projects", "leaders", "jobs", "articles", "inquiries", "applications", "career_interests"].map(
+          ["divisions", "projects", "leaders", "jobs", "articles", "inquiries", "applications", "career_interests", "planned_role_profiles", "open_jobs", "published_catalog_vacancies"].map(
             (k, i) => [k, results[i]?.count ?? 0],
           ),
         ),
@@ -559,8 +562,7 @@ function Overview({ onOpen }: { onOpen: (tab: Tab) => void }) {
     { key: "articles", label: "Articles", icon: Newspaper },
     { key: "inquiries", label: "Inquiries", icon: Inbox },
     { key: "applications", label: "Applications", icon: Inbox },
-    { key: "career_interests", label: "Career interests", icon: Inbox },
-    { key: "career_interests", label: "Career interests", icon: Inbox },
+    { key: "career_interests", label: "Career interest submissions", icon: Inbox },
   ];
   return (
     <>
@@ -569,6 +571,19 @@ function Overview({ onOpen }: { onOpen: (tab: Tab) => void }) {
       <p className="mt-2 text-sm text-[#9ca99d]">
         Manage public website content and review incoming requests.
       </p>
+      <div className="mt-7 grid gap-4 sm:grid-cols-3">
+        {[
+          { label: "Planned role profiles", value: counts['planned_role_profiles'] ?? "—", note: "Catalogue only · not vacancies" },
+          { label: "Verified open vacancies", value: counts['open_jobs'] ?? "—", note: "Published job records accepting applications" },
+          { label: "Published catalogue vacancies", value: counts['published_catalog_vacancies'] ?? "—", note: "Approved roles from the role catalogue" },
+        ].map((item) => (
+          <div key={item.label} className="rounded-xl border border-[#b79a61]/25 bg-[#b79a61]/5 p-5">
+            <p className="text-xs uppercase tracking-[.16em] text-[#bca778]">{item.label}</p>
+            <p className="mt-3 text-3xl font-semibold text-white">{item.value}</p>
+            <p className="mt-2 text-xs text-[#879188]">{item.note}</p>
+          </div>
+        ))}
+      </div>
       <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {cards.map((c) => (
           <button

@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 import { PageHero } from "@/components/site/Sections";
-import { Reveal, SectionHead } from "@/components/site/Reveal";
+import { SectionHead } from "@/components/site/Reveal";
+import { groupPlatforms } from "@/lib/group-platform";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -65,23 +66,19 @@ function About() {
       </section>
       <section className="border-y bg-secondary/50 py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <SectionHead eyebrow="The platform" title="Seven divisions. Shared conviction." />
-          <div className="grid gap-5 md:grid-cols-3">
-            {[
-              "Commerce & Finance",
-              "Intelligence & Infrastructure",
-              "Logistics, Health & Energy",
-            ].map((x, i) => (
-              <Reveal key={x} delay={i * 0.08}>
-                <div className="rounded-lg border bg-card p-7">
-                  <span className="eyebrow">0{i + 1}</span>
-                  <h3 className="mt-4 text-2xl font-bold">{x}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    Integrated capabilities for the markets and systems that define the next
-                    generation.
-                  </p>
-                </div>
-              </Reveal>
+          <SectionHead eyebrow="The platform" title="Eight platforms. Shared conviction." />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {groupPlatforms.map((platform) => (
+              <Link
+                key={platform.slug}
+                to="/inside-the-group/$division"
+                params={{ division: platform.slug }}
+                className="rounded-lg border bg-card p-7 transition hover:border-brass"
+              >
+                <span className="eyebrow">{platform.number}</span>
+                <h3 className="mt-4 text-xl font-bold">{platform.name}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{platform.short}</p>
+              </Link>
             ))}
           </div>
           <Link

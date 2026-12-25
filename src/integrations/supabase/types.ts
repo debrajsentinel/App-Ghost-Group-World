@@ -141,6 +141,114 @@ export type Database = {
         };
         Relationships: [];
       };
+      career_role_catalog: {
+        Row: {
+          id: string;
+          role_title: string;
+          department: string;
+          wing: string;
+          seniority_level: string;
+          location: string;
+          employment_type: string;
+          salary_min_inr: number;
+          salary_max_inr: number;
+          salary_basis: string;
+          record_type: string;
+          publication_status: string;
+          is_actual_vacancy: boolean;
+          description: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          role_title: string;
+          department: string;
+          wing: string;
+          seniority_level: string;
+          location?: string;
+          employment_type?: string;
+          salary_min_inr: number;
+          salary_max_inr: number;
+          salary_basis?: string;
+          record_type?: string;
+          publication_status?: string;
+          is_actual_vacancy?: boolean;
+          description: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          role_title?: string;
+          department?: string;
+          wing?: string;
+          seniority_level?: string;
+          location?: string;
+          employment_type?: string;
+          salary_min_inr?: number;
+          salary_max_inr?: number;
+          salary_basis?: string;
+          record_type?: string;
+          publication_status?: string;
+          is_actual_vacancy?: boolean;
+          description?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      global_recruitment_markets: {
+        Row: {
+          id: string;
+          market_name: string;
+          country_name: string;
+          currency_code: string;
+          approved_positions_min: number;
+          approved_levels: string[];
+          approval_status: string;
+          publication_status: string;
+          approval_document_name: string;
+          approval_date: string;
+          authorized_by: string;
+          salary_data_status: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          market_name: string;
+          country_name: string;
+          currency_code: string;
+          approved_positions_min?: number;
+          approved_levels?: string[];
+          approval_status?: string;
+          publication_status?: string;
+          approval_document_name?: string;
+          approval_date?: string;
+          authorized_by?: string;
+          salary_data_status?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          market_name?: string;
+          country_name?: string;
+          currency_code?: string;
+          approved_positions_min?: number;
+          approved_levels?: string[];
+          approval_status?: string;
+          publication_status?: string;
+          approval_document_name?: string;
+          approval_date?: string;
+          authorized_by?: string;
+          salary_data_status?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       divisions: {
         Row: {
           category: string;

@@ -8,6 +8,8 @@ export type Division = T["divisions"]["Row"];
 export type Project = T["projects"]["Row"];
 export type Article = Omit<T["articles"]["Row"], "body"> & { body?: string };
 export type Job = T["jobs"]["Row"];
+export type CareerRole = T["career_role_catalog"]["Row"];
+export type GlobalRecruitmentMarket = T["global_recruitment_markets"]["Row"];
 export type Settings = T["settings"]["Row"];
 export type Metric = { label: string; value: string };
 
@@ -94,6 +96,31 @@ export const articleQuery = (slug: string) =>
       return data;
     },
   });
+export const careerRoleCatalogQuery = queryOptions({
+  queryKey: ["career-role-catalog"],
+  queryFn: () =>
+    run(
+      supabase
+        .from("career_role_catalog")
+        .select("id,role_title,department,wing,seniority_level,location,employment_type,salary_min_inr,salary_max_inr,salary_basis,record_type,publication_status,is_actual_vacancy,description,created_at,updated_at")
+        .order("department")
+        .order("role_title"),
+    ),
+});
+
+export const globalRecruitmentMarketsQuery = queryOptions({
+  queryKey: ["global-recruitment-markets"],
+  queryFn: () =>
+    run(
+      supabase
+        .from("global_recruitment_markets")
+        .select("id,market_name,country_name,currency_code,approved_positions_min,approved_levels,approval_status,publication_status,approval_document_name,approval_date,authorized_by,salary_data_status,created_at,updated_at")
+        .eq("publication_status", "published")
+        .eq("approval_status", "approved")
+        .order("country_name"),
+    ),
+});
+
 export const jobsQuery = queryOptions({
   queryKey: ["jobs", "open"],
   queryFn: () =>

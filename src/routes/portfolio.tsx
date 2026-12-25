@@ -3,6 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { divisionsQuery, projectsQuery, settingsQuery, metricsOf } from "@/lib/queries";
 import { DivisionsGrid, PageHero, ProjectsShowcase } from "@/components/site/Sections";
 import { Reveal, SectionHead } from "@/components/site/Reveal";
+import { groupPlatforms } from "@/lib/group-platform";
 
 const divisionConcepts = [
   ["International Trade & Import–Export","Cross-border sourcing, trade coordination, distribution and commercial partnerships.","https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=1200&q=85&auto=format&fit=crop"],
@@ -15,10 +16,10 @@ const divisionConcepts = [
   ["Business & Strategic Advisory","Business transformation, market research and cross-sector strategic support.","https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1200&q=85&auto=format&fit=crop"],
 ];
 const projectConcepts = [
-  ["Meridian Trade Network","International trade · concept framework","A proposed operating model for connecting suppliers, documentation, freight coordination and commercial partners.","https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=1400&q=85&auto=format&fit=crop"],
-  ["Atria Built Environments","Architecture · design study","An illustrative design programme exploring thoughtful spaces, material choices and long-life building principles.","https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1400&q=85&auto=format&fit=crop"],
-  ["Sentinel Digital Systems","Technology · systems concept","A conceptual portfolio for secure digital infrastructure, automation and resilient technology services.","https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=85&auto=format&fit=crop"],
-  ["Northstar Infrastructure","Infrastructure · development concept","A sample project narrative showing how planning, engineering and delivery disciplines can work together.","https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1400&q=85&auto=format&fit=crop"],
+  ["Trade programme design","International trade · delivery capability","Trade operations require supplier qualification, clear documentation, logistics coordination and accountable counterparties.","https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=1400&q=85&auto=format&fit=crop"],
+  ["Built-environment delivery","Architecture · design capability","Architecture and project delivery bring together design intent, engineering coordination and long-term performance.","https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1400&q=85&auto=format&fit=crop"],
+  ["Secure digital systems","Technology · systems capability","Secure digital services depend on resilient architecture, controlled access, automation and operational assurance.","https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=85&auto=format&fit=crop"],
+  ["Infrastructure development","Infrastructure · project capability","Project development combines feasibility, partner coordination, programme controls and accountable delivery.","https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1400&q=85&auto=format&fit=crop"],
 ];
 
 export const Route = createFileRoute("/portfolio")({
@@ -61,13 +62,13 @@ function Portfolio() {
   const { data: projects } = useSuspenseQuery(projectsQuery);
   const { data: s } = useSuspenseQuery(settingsQuery);
   const metrics = metricsOf(s.stats);
-  const gallery = [...divisions, ...projects].filter((x) => !!x.cover_url);
+  const gallery = groupPlatforms;
   return (
     <>
       <PageHero
         eyebrow="Portfolio & Industries"
         title="An ecosystem of enduring enterprises."
-        intro="Explore the business divisions and ventures that make up The Ghost Group."
+        intro="Explore the Group’s business platforms, specialist capabilities and delivery disciplines."
         image="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=2000&q=80&auto=format&fit=crop"
       />
       <section className="mx-auto max-w-7xl px-6 py-24">
@@ -78,21 +79,21 @@ function Portfolio() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {divisionConcepts.map(([name,description,image],i)=><article key={name} className="group overflow-hidden border bg-card">
               <img src={image} alt="Illustrative industry visual" loading="lazy" className="aspect-[5/4] w-full object-cover transition duration-700 group-hover:scale-[1.03]"/>
-              <div className="p-5"><p className="eyebrow">Concept division {String(i+1).padStart(2,"0")}</p><h3 className="mt-3 font-display text-xl font-bold">{name}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{description}</p></div>
+              <div className="p-5"><p className="eyebrow">Capability area {String(i+1).padStart(2,"0")}</p><h3 className="mt-3 font-display text-xl font-bold">{name}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{description}</p></div>
             </article>)}
           </div>
         )}
       </section>
       <section className="arch-grid bg-timber py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <SectionHead light eyebrow="Flagship Projects" title="Selected Ventures" />
+          <SectionHead light eyebrow="Project delivery" title="Capabilities that move projects forward" />
           {projects.length ? (
             <ProjectsShowcase projects={projects} />
           ) : (
             <div className="grid gap-5 md:grid-cols-2">
               {projectConcepts.map(([name,sector,description,image],i)=><article key={name} className="grid overflow-hidden border border-white/10 bg-white/[.025] sm:grid-cols-[.9fr_1.1fr]">
                 <img src={image} alt="Illustrative project visual" loading="lazy" className="h-full min-h-56 w-full object-cover"/>
-                <div className="p-6"><p className="text-[9px] uppercase tracking-[.2em] text-[#c7b58e]">Concept venture {String(i+1).padStart(2,"0")}</p><p className="mt-3 text-[10px] uppercase tracking-[.16em] text-white/35">{sector}</p><h3 className="mt-3 font-display text-2xl">{name}</h3><p className="mt-4 text-sm leading-6 text-white/45">{description}</p></div>
+                <div className="p-6"><p className="text-[9px] uppercase tracking-[.2em] text-[#c7b58e]">Delivery capability {String(i+1).padStart(2,"0")}</p><p className="mt-3 text-[10px] uppercase tracking-[.16em] text-white/35">{sector}</p><h3 className="mt-3 font-display text-2xl">{name}</h3><p className="mt-4 text-sm leading-6 text-white/45">{description}</p></div>
               </article>)}
             </div>
           )}
@@ -100,33 +101,20 @@ function Portfolio() {
       </section>
       <section className="mx-auto max-w-7xl px-6 py-24">
         <SectionHead eyebrow="Gallery" title="Inside the Group" />
-        {gallery.length ? (
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            {gallery.slice(0, 8).map((x, i) => (
-              <Reveal
-                key={x.id}
-                delay={i * 0.04}
-                className={i % 5 === 0 ? "md:col-span-2 md:row-span-2" : ""}
-              >
-                <img
-                  src={x.cover_url ?? ""}
-                  alt={x.name}
-                  loading="lazy"
-                  className="h-full min-h-36 w-full rounded-lg object-cover"
-                />
-              </Reveal>
-            ))}
-          </div>
-        ) : (
-          <EmptyState
-            title="Gallery updates are in progress"
-            detail="Project and division imagery will appear here as verified assets are added."
-          />
-        )}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {gallery.map((platform, i) => (
+            <Reveal key={platform.slug} delay={i * 0.04}>
+              <a href={`/inside-the-group/${platform.slug}`} className="group block overflow-hidden border bg-card">
+                <img src={platform.image} alt={platform.name} loading="lazy" className="aspect-[5/4] w-full object-cover transition duration-700 group-hover:scale-[1.03]"/>
+                <div className="p-4"><p className="eyebrow">{platform.number} / Group platform</p><h3 className="mt-2 font-semibold">{platform.name}</h3><p className="mt-2 text-xs leading-5 text-muted-foreground">{platform.short}</p></div>
+              </a>
+            </Reveal>
+          ))}
+        </div>
       </section>
       <section className="border-t bg-secondary/50 py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <SectionHead eyebrow="Quarterly Insights" title="Group performance at a glance" />
+          <SectionHead eyebrow="Performance & governance" title="Group performance at a glance" />
           {metrics.length ? (
             <div className="grid gap-6 md:grid-cols-4">
               {metrics.map((m) => (
@@ -138,27 +126,21 @@ function Portfolio() {
             </div>
           ) : (
             <EmptyState
-              title="Performance metrics are not published yet"
-              detail="Only approved, verified figures will be displayed. Add metrics in Admin Portal → Site settings."
+              title="Performance figures are not published"
+              detail="The Group publishes only approved figures with a defined reporting period and source."
             />
           )}
+          <a href="/group-performance" className="mt-8 inline-flex items-center gap-2 border-b border-brass pb-2 text-sm font-semibold">Open the full performance framework <span aria-hidden="true">→</span></a>
         </div>
       </section>
       <section className="border-y border-[#c7b58e]/20 bg-[#121512] py-24 text-[#eeeae2]">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
-            <div><p className="eyebrow text-[#c7b58e]">Recognition & standards</p><h2 className="mt-4 font-display text-4xl font-bold tracking-tight md:text-5xl">A standard worth recognising.</h2><p className="mt-5 max-w-md text-sm leading-7 text-white/50">A premium awards and recognition gallery concept, ready for verified honours, certifications and industry acknowledgements to be added.</p></div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {[
-                ["01","Corporate governance","Governance and accountability recognition","Verification pending"],
-                ["02","Technical excellence","Engineering and digital capability recognition","Verification pending"],
-                ["03","Responsible enterprise","Sustainability and responsible business recognition","Verification pending"],
-                ["04","Client experience","Service quality and partnership recognition","Verification pending"],
-              ].map(([no,title,desc,status])=><article key={no} className="border border-[#c7b58e]/20 bg-white/[.025] p-6"><div className="flex items-center justify-between"><span className="font-display text-3xl text-[#c7b58e]/70">{no}</span><span className="text-[8px] uppercase tracking-[.18em] text-[#c7b58e]">{status}</span></div><h3 className="mt-8 font-display text-xl">{title}</h3><p className="mt-2 text-xs leading-6 text-white/45">{desc}</p></article>)}
-            </div>
+            <div><p className="eyebrow text-[#c7b58e]">Recognition & standards</p><h2 className="mt-4 font-display text-4xl font-bold tracking-tight md:text-5xl">A standard worth recognising.</h2><p className="mt-5 max-w-md text-sm leading-7 text-white/50">A record of independently verifiable honours, professional standards and industry acknowledgements.</p></div>
+            <div className="flex min-h-64 items-center border border-[#c7b58e]/20 bg-white/[.025] p-8">
+              <div><p className="text-[10px] uppercase tracking-[.2em] text-[#c7b58e]">Recognition register</p><h3 className="mt-5 font-display text-2xl">Verified honours and certifications.</h3><p className="mt-3 max-w-xl text-sm leading-7 text-white/45">Public recognition records will be added with the awarding organisation, award title, year and supporting evidence. No unverified awards or endorsements are presented as achievements.</p></div>
+            </div>      </div>
           </div>
-          <p className="mt-8 text-[10px] uppercase tracking-[.16em] text-white/30">No awards, certifications or third-party endorsements are claimed in this demonstration.</p>
-        </div>
       </section>
     </>
   );

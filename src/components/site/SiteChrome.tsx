@@ -7,6 +7,8 @@ const NAV = [
   { to: "/", label: "Overview" },
   { to: "/about", label: "About" },
   { to: "/portfolio", label: "Portfolio" },
+  { to: "/inside-the-group", label: "Inside the Group" },
+  { to: "/group-performance", label: "Performance" },
   { to: "/facilities", label: "Headquarters" },
   { to: "/leadership", label: "Leadership" },
   { to: "/articles", label: "Newsroom" },
@@ -116,6 +118,11 @@ function Footer() {
             <li>
               <Link to="/leadership" className="hover:text-brass">
                 Board of Directors
+              </Link>
+            </li>
+            <li>
+              <Link to="/group-performance" className="hover:text-brass">
+                Group Performance
               </Link>
             </li>
             <li>
